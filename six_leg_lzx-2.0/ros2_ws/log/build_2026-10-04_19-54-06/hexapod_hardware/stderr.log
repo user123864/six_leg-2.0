@@ -1,0 +1,4 @@
+gmake[2]: 警告：文件“CMakeFiles/hexapod_system_hardware.dir/compiler_depend.make”的修改时间在未来 0.65 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/test_hexapod_system_hardware.dir/compiler_depend.make”的修改时间在未来 0.37 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。

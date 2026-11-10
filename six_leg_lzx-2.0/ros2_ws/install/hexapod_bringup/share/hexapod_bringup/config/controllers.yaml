@@ -1,0 +1,43 @@
+controller_manager:
+  ros__parameters:
+    # Matches the existing 0.002 s MuJoCo/control period.
+    update_rate: 500
+    use_sim_time: false
+
+    # State broadcaster and named five-interface motor command controller.
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    motor_command_controller:
+      type: hexapod_controllers/MotorCommandController
+
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - lf_coxa_joint
+      - lf_femur_joint
+      - lf_tibia_joint
+      - lm_coxa_joint
+      - lm_femur_joint
+      - lm_tibia_joint
+      - lr_coxa_joint
+      - lr_femur_joint
+      - lr_tibia_joint
+      - rf_coxa_joint
+      - rf_femur_joint
+      - rf_tibia_joint
+      - rm_coxa_joint
+      - rm_femur_joint
+      - rm_tibia_joint
+      - rr_coxa_joint
+      - rr_femur_joint
+      - rr_tibia_joint
+    interfaces:
+      - position
+      - velocity
+      - effort
+    use_local_topics: false
+
+motor_command_controller:
+  ros__parameters:
+    # A stale command is replaced by zeros in the 500 Hz update loop.
+    command_timeout_sec: 0.1

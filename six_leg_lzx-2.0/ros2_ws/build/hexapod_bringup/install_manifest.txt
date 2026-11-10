@@ -1,0 +1,17 @@
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/config/controllers.yaml
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/launch/control.launch.py
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/ament_index/resource_index/package_run_dependencies/hexapod_bringup
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/ament_index/resource_index/parent_prefix_path/hexapod_bringup
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/environment/ament_prefix_path.sh
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/environment/ament_prefix_path.dsv
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/environment/path.sh
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/environment/path.dsv
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/local_setup.bash
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/local_setup.sh
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/local_setup.zsh
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/local_setup.dsv
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/package.dsv
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/ament_index/resource_index/packages/hexapod_bringup
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/cmake/hexapod_bringupConfig.cmake
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/cmake/hexapod_bringupConfig-version.cmake
+/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup/share/hexapod_bringup/package.xml

@@ -1,0 +1,26 @@
+UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+   Site: ubuntu2204-virtual-machine
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261004-0641 - Experimental
+UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: motor_can_converter
+
+1: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter
+1: Test timeout computed to be: 10000000
+1: motor_can_converter tests passed
+1/1 Test #1: motor_can_converter ..............   Passed    0.02 sec
+
+[0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+
+Total Test time (real) =   0.03 sec

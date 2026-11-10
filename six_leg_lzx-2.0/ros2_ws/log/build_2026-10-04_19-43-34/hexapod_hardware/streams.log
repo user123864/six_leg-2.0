@@ -1,0 +1,82 @@
+[0.043s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_hardware -DCMAKE_INSTALL_PREFIX=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware
+[0.303s] -- The CXX compiler identification is GNU 11.4.0
+[0.323s] -- Detecting CXX compiler ABI info
+[0.797s] -- Detecting CXX compiler ABI info - done
+[0.803s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.804s] -- Detecting CXX compile features
+[0.805s] -- Detecting CXX compile features - done
+[0.826s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.015s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.277s] -- Found hardware_interface: 2.53.1 (/opt/ros/humble/share/hardware_interface/cmake)
+[1.433s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.460s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.489s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.520s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.566s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.003s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[2.018s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[2.100s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.346s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[2.349s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.372s] -- Found FastRTPS: /opt/ros/humble/include  
+[2.375s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.391s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.407s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.464s] -- Looking for C++ include pthread.h
+[2.908s] -- Looking for C++ include pthread.h - found
+[2.911s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[3.325s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[3.326s] -- Found Threads: TRUE  
+[3.529s] -- Configuring done
+[3.731s] -- Generating done
+[3.830s] -- Build files have been written to: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware
+[3.835s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_hardware -DCMAKE_INSTALL_PREFIX=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware
+[3.841s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware -- -j2 -l2
+[3.924s] gmake: 警告：文件“Makefile”的修改时间在未来 0.22 秒后
+[4.106s] gmake[1]: 警告：文件“CMakeFiles/Makefile2”的修改时间在未来 0.038 秒后
+[4.116s] gmake[2]: 警告：文件“CMakeFiles/hexapod_system_hardware.dir/flags.make”的修改时间在未来 0.028 秒后
+[4.204s] gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[4.291s] [ 25%] [32mBuilding CXX object CMakeFiles/hexapod_system_hardware.dir/src/hexapod_system_hardware.cpp.o[0m
+[6.370s] [ 50%] [32m[1mLinking CXX shared library libhexapod_system_hardware.so[0m
+[7.036s] [ 50%] Built target hexapod_system_hardware
+[7.132s] gmake[2]: 警告：文件“libhexapod_system_hardware.so”的修改时间在未来 0.012 秒后
+[7.205s] [ 75%] [32mBuilding CXX object CMakeFiles/test_hexapod_system_hardware.dir/test/test_hexapod_system_hardware.cpp.o[0m
+[8.664s] [100%] [32m[1mLinking CXX executable test_hexapod_system_hardware[0m
+[9.073s] gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[9.146s] [100%] Built target test_hexapod_system_hardware
+[9.147s] gmake[1]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[9.221s] gmake: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[9.223s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware -- -j2 -l2
+[9.302s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware
+[9.374s] -- Install configuration: ""
+[9.377s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/hexapod_hardware_plugins.xml
+[9.384s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/include
+[9.386s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/include/hexapod_hardware
+[9.390s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/include/hexapod_hardware/hexapod_system_hardware.h
+[9.399s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib/libhexapod_system_hardware.so
+[9.428s] -- Set runtime path of "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib/libhexapod_system_hardware.so" to ""
+[9.430s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/library_path.sh
+[9.435s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/library_path.dsv
+[9.446s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/ament_index/resource_index/package_run_dependencies/hexapod_hardware
+[9.452s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/ament_index/resource_index/parent_prefix_path/hexapod_hardware
+[9.459s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/ament_prefix_path.sh
+[9.463s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/ament_prefix_path.dsv
+[9.469s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/path.sh
+[9.474s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/environment/path.dsv
+[9.480s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/local_setup.bash
+[9.487s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/local_setup.sh
+[9.493s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/local_setup.zsh
+[9.499s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/local_setup.dsv
+[9.505s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/package.dsv
+[9.512s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/ament_index/resource_index/packages/hexapod_hardware
+[9.517s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/hexapod_hardware
+[9.525s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/export_hexapod_hardwareExport.cmake
+[9.531s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/export_hexapod_hardwareExport-noconfig.cmake
+[9.537s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/ament_cmake_export_targets-extras.cmake
+[9.543s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/ament_cmake_export_dependencies-extras.cmake
+[9.549s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/ament_cmake_export_include_directories-extras.cmake
+[9.555s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/ament_cmake_export_libraries-extras.cmake
+[9.561s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/hexapod_hardwareConfig.cmake
+[9.566s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/cmake/hexapod_hardwareConfig-version.cmake
+[9.572s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/share/hexapod_hardware/package.xml
+[9.580s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware

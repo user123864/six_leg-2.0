@@ -1,0 +1,79 @@
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+[35m[1mConsolidate compiler generated dependencies of target motor_can_converter[0m
+[35m[1mConsolidate compiler generated dependencies of target socket_can_interface[0m
+gmake[2]: 警告：文件“CMakeFiles/motor_can_converter.dir/compiler_depend.make”的修改时间在未来 0.75 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/socket_can_interface.dir/compiler_depend.make”的修改时间在未来 0.72 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[ 11%] Built target motor_can_converter
+[ 22%] Built target socket_can_interface
+[35m[1mConsolidate compiler generated dependencies of target test_motor_can_converter[0m
+[ 27%] [32mBuilding CXX object CMakeFiles/motor_bus_config.dir/src/motor_bus_config.cpp.o[0m
+gmake[2]: 警告：文件“CMakeFiles/test_motor_can_converter.dir/compiler_depend.make”的修改时间在未来 0.29 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[ 38%] Built target test_motor_can_converter
+[35m[1mConsolidate compiler generated dependencies of target test_socket_can_interface[0m
+gmake[2]: 警告：文件“CMakeFiles/test_socket_can_interface.dir/compiler_depend.make”的修改时间在未来 0.94 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[ 50%] Built target test_socket_can_interface
+[35m[1mConsolidate compiler generated dependencies of target socket_can_vcan_test[0m
+gmake[2]: 警告：文件“CMakeFiles/socket_can_vcan_test.dir/compiler_depend.make”的修改时间在未来 0.71 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[ 61%] Built target socket_can_vcan_test
+[ 66%] [32m[1mLinking CXX static library libmotor_bus_config.a[0m
+[ 66%] Built target motor_bus_config
+gmake[2]: 警告：文件“libmotor_bus_config.a”的修改时间在未来 0.83 秒后
+[ 77%] [32mBuilding CXX object CMakeFiles/dual_can_motor_manager.dir/src/dual_can_motor_manager.cpp.o[0m
+[ 77%] [32mBuilding CXX object CMakeFiles/test_motor_bus_config.dir/test/test_motor_bus_config.cpp.o[0m
+[ 83%] [32m[1mLinking CXX static library libdual_can_motor_manager.a[0m
+[ 88%] [32m[1mLinking CXX executable test_motor_bus_config[0m
+[ 88%] Built target dual_can_motor_manager
+gmake[2]: 警告：文件“libdual_can_motor_manager.a”的修改时间在未来 0.62 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[ 94%] [32mBuilding CXX object CMakeFiles/test_dual_can_motor_manager.dir/test/test_dual_can_motor_manager.cpp.o[0m
+[ 94%] Built target test_motor_bus_config
+[100%] [32m[1mLinking CXX executable test_dual_can_motor_manager[0m
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[100%] Built target test_dual_can_motor_manager
+-- Install configuration: ""
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/can_frame.h
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/dual_can_motor_manager.h
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/motor_bus_config.h
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/motor_can_converter.h
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/socket_can_interface.h
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/config
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/config/motors.yaml
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_can_converter.a
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_bus_config.a
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libsocket_can_interface.a
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libdual_can_motor_manager.a
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/hexapod_can/socket_can_vcan_test
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/library_path.sh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/library_path.dsv
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/package_run_dependencies/hexapod_can
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/parent_prefix_path/hexapod_can
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/ament_prefix_path.sh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/ament_prefix_path.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/path.sh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/path.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.bash
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.sh
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.zsh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.dsv
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/package.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/packages/hexapod_can
+-- Old export file "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport.cmake" will be replaced.  Removing files [/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport-noconfig.cmake].
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport-noconfig.cmake
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/hexapod_canConfig.cmake
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/hexapod_canConfig-version.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/package.xml

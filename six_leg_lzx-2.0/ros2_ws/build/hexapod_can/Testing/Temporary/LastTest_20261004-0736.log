@@ -1,0 +1,51 @@
+Start testing: Oct 04 15:36 CST
+----------------------------------------------------------
+1/3 Testing: motor_can_converter
+1/3 Test: motor_can_converter
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_can_converter" start time: Oct 04 15:36 CST
+Output:
+----------------------------------------------------------
+motor_can_converter tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"motor_can_converter" end time: Oct 04 15:36 CST
+"motor_can_converter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: socket_can_interface
+2/3 Test: socket_can_interface
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_socket_can_interface"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"socket_can_interface" start time: Oct 04 15:36 CST
+Output:
+----------------------------------------------------------
+socket_can_interface tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"socket_can_interface" end time: Oct 04 15:36 CST
+"socket_can_interface" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: motor_mapping
+3/3 Test: motor_mapping
+Command: "/usr/bin/python3" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/test/test_motor_mapping.py" "--config" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_mapping" start time: Oct 04 15:36 CST
+Output:
+----------------------------------------------------------
+Motor mapping validation passed: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"motor_mapping" end time: Oct 04 15:36 CST
+"motor_mapping" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 04 15:36 CST

@@ -1,0 +1,10 @@
+gmake: 警告：文件“Makefile”的修改时间在未来 0.65 秒后
+gmake[1]: 警告：文件“CMakeFiles/Makefile2”的修改时间在未来 0.51 秒后
+gmake[2]: 警告：文件“CMakeFiles/motor_can_converter.dir/flags.make”的修改时间在未来 0.5 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/motor_can_converter.dir/flags.make”的修改时间在未来 0.43 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“libmotor_can_converter.a”的修改时间在未来 0.45 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[1]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake: 警告：检测到时钟错误。您的构建版本可能是不完整的。

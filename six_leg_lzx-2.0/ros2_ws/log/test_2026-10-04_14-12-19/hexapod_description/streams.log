@@ -1,0 +1,28 @@
+[0.160s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.215s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.216s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.218s]    Site: ubuntu2204-virtual-machine
+[0.219s]    Build name: (empty)
+[0.219s]  Add coverage exclude regular expressions.
+[0.221s] Create new tag: 20261004-0612 - Experimental
+[0.222s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.222s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.223s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description
+[0.223s] Constructing a list of tests
+[0.224s] Done constructing a list of tests
+[0.224s] Updating test list for fixtures
+[0.225s] Added 0 tests to meet fixture requirements
+[0.226s] Checking test dependency graph...
+[0.227s] Checking test dependency graph end
+[0.228s] test 1
+[0.229s]     Start 1: description_contract
+[0.230s] 
+[0.230s] 1: Test command: /usr/bin/python3 "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py" "--xacro-executable" "/opt/ros/humble/bin/xacro" "--xacro" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/urdf/hexapod.urdf.xacro" "--mjcf" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/mujoco/hexapod_dynamic.xml" "--mesh-dir" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/meshes"
+[0.231s] 1: Test timeout computed to be: 30
+[0.400s] 1: description contract passed: 18 joints, 19 meshes, 6 feet, IMU, URDF/MJCF limits
+[0.405s] 1/1 Test #1: description_contract .............   Passed    0.18 sec
+[0.409s] 
+[0.411s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+[0.412s] 
+[0.413s] Total Test time (real) =   0.19 sec
+[0.416s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description' returned '0': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

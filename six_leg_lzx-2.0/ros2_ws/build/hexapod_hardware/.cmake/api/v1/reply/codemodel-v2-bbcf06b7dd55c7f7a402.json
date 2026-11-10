@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-c1acd5d875d518b80727.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "hexapod_hardware",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "hexapod_hardware_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hexapod_hardware_uninstall-a120714f4aa08cbc5490.json",
+					"name" : "hexapod_hardware_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hexapod_hardware_vcan_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hexapod_hardware_vcan_test-bc9a8199472aa8465dbf.json",
+					"name" : "hexapod_hardware_vcan_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "hexapod_system_hardware::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-hexapod_system_hardware-fc873779a9a7eb16ed41.json",
+					"name" : "hexapod_system_hardware",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "test_hexapod_system_hardware::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-test_hexapod_system_hardware-17d8365d6063c96b02c8.json",
+					"name" : "test_hexapod_system_hardware",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-e36dfc6662b0ca009ae3.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware",
+		"source" : "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_hardware"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

@@ -1,0 +1,28 @@
+[0.108s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.135s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.136s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.137s]    Site: ubuntu2204-virtual-machine
+[0.139s]    Build name: (empty)
+[0.140s]  Add coverage exclude regular expressions.
+[0.141s] Create new tag: 20261004-1203 - Experimental
+[0.143s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.144s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.146s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup
+[0.146s] Constructing a list of tests
+[0.147s] Done constructing a list of tests
+[0.148s] Updating test list for fixtures
+[0.149s] Added 0 tests to meet fixture requirements
+[0.150s] Checking test dependency graph...
+[0.151s] Checking test dependency graph end
+[0.152s] test 1
+[0.153s]     Start 1: bringup_contract
+[0.154s] 
+[0.154s] 1: Test command: /usr/bin/python3 "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/test/check_bringup_contract.py" "--controllers" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/config/controllers.yaml" "--launch" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/launch/control.launch.py"
+[0.155s] 1: Test timeout computed to be: 30
+[0.191s] 1: bringup contract passed: 500 Hz dry-run manager and 18-joint state broadcaster
+[0.196s] 1/1 Test #1: bringup_contract .................   Passed    0.05 sec
+[0.199s] 
+[0.200s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+[0.201s] 
+[0.203s] Total Test time (real) =   0.06 sec
+[0.206s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup' returned '0': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

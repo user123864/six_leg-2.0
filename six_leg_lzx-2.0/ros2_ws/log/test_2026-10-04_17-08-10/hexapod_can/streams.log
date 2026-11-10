@@ -1,0 +1,56 @@
+[0.151s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can': CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.213s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.214s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.215s]    Site: ubuntu2204-virtual-machine
+[0.215s]    Build name: (empty)
+[0.215s]  Add coverage exclude regular expressions.
+[0.216s] Create new tag: 20261004-0908 - Experimental
+[0.217s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.219s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.219s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+[0.220s] Constructing a list of tests
+[0.223s] Done constructing a list of tests
+[0.223s] Updating test list for fixtures
+[0.224s] Added 0 tests to meet fixture requirements
+[0.229s] Checking test dependency graph...
+[0.232s] Checking test dependency graph end
+[0.233s] test 1
+[0.233s]     Start 1: motor_can_converter
+[0.234s] 
+[0.235s] 1: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter
+[0.235s] 1: Test timeout computed to be: 10000000
+[0.239s] 1: motor_can_converter tests passed
+[0.240s] 1/5 Test #1: motor_can_converter ..............   Passed    0.02 sec
+[0.242s] test 2
+[0.242s]     Start 2: motor_bus_config
+[0.243s] 
+[0.243s] 2: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_bus_config "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+[0.244s] 2: Test timeout computed to be: 10000000
+[0.258s] 2: motor_bus_config tests passed
+[0.259s] 2/5 Test #2: motor_bus_config .................   Passed    0.02 sec
+[0.260s] test 3
+[0.261s]     Start 3: socket_can_interface
+[0.261s] 
+[0.261s] 3: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_socket_can_interface
+[0.262s] 3: Test timeout computed to be: 10000000
+[0.273s] 3: socket_can_interface tests passed
+[0.274s] 3/5 Test #3: socket_can_interface .............   Passed    0.01 sec
+[0.275s] test 4
+[0.276s]     Start 4: dual_can_motor_manager
+[0.277s] 
+[0.277s] 4: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_dual_can_motor_manager "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+[0.277s] 4: Test timeout computed to be: 10000000
+[0.289s] 4: dual_can_motor_manager tests passed
+[0.289s] 4/5 Test #4: dual_can_motor_manager ...........   Passed    0.01 sec
+[0.290s] test 5
+[0.291s]     Start 5: motor_mapping
+[0.291s] 
+[0.292s] 5: Test command: /usr/bin/python3 "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/test/test_motor_mapping.py" "--config" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+[0.292s] 5: Test timeout computed to be: 10000000
+[0.339s] 5: Motor mapping validation passed: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml
+[0.343s] 5/5 Test #5: motor_mapping ....................   Passed    0.05 sec
+[0.349s] 
+[0.350s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 5
+[0.354s] 
+[0.355s] Total Test time (real) =   0.13 sec
+[0.358s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can' returned '0': CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

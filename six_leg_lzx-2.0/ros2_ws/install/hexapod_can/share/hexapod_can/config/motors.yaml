@@ -1,0 +1,127 @@
+# CAN addresses are unique within one bus. The left and right buses may reuse IDs.
+# Every motor follows: feedback_id = command_id + 0x05.
+schema_version: 1
+
+buses:
+  left:
+    interface: can0
+    expected_adapter_serial: "928898753B1974D209473278037977E5"
+  right:
+    interface: can1
+    expected_adapter_serial: "E56E4AD30697345AAA7D438427C50194"
+
+motor_models:
+  DM4310:
+    position_max_rad: 12.5
+    velocity_max_rad_s: 30.0
+    torque_max_nm: 10.0
+
+motors:
+  - index: 0
+    joint: lf_coxa_joint
+    bus: left
+    command_id: 0x11
+    feedback_id: 0x16
+    model: DM4310
+  - index: 1
+    joint: lf_femur_joint
+    bus: left
+    command_id: 0x12
+    feedback_id: 0x17
+    model: DM4310
+  - index: 2
+    joint: lf_tibia_joint
+    bus: left
+    command_id: 0x13
+    feedback_id: 0x18
+    model: DM4310
+  - index: 3
+    joint: lm_coxa_joint
+    bus: left
+    command_id: 0x21
+    feedback_id: 0x26
+    model: DM4310
+  - index: 4
+    joint: lm_femur_joint
+    bus: left
+    command_id: 0x22
+    feedback_id: 0x27
+    model: DM4310
+  - index: 5
+    joint: lm_tibia_joint
+    bus: left
+    command_id: 0x23
+    feedback_id: 0x28
+    model: DM4310
+  - index: 6
+    joint: lr_coxa_joint
+    bus: left
+    command_id: 0x31
+    feedback_id: 0x36
+    model: DM4310
+  - index: 7
+    joint: lr_femur_joint
+    bus: left
+    command_id: 0x32
+    feedback_id: 0x37
+    model: DM4310
+  - index: 8
+    joint: lr_tibia_joint
+    bus: left
+    command_id: 0x33
+    feedback_id: 0x38
+    model: DM4310
+  - index: 9
+    joint: rf_coxa_joint
+    bus: right
+    command_id: 0x11
+    feedback_id: 0x16
+    model: DM4310
+  - index: 10
+    joint: rf_femur_joint
+    bus: right
+    command_id: 0x12
+    feedback_id: 0x17
+    model: DM4310
+  - index: 11
+    joint: rf_tibia_joint
+    bus: right
+    command_id: 0x13
+    feedback_id: 0x18
+    model: DM4310
+  - index: 12
+    joint: rm_coxa_joint
+    bus: right
+    command_id: 0x21
+    feedback_id: 0x26
+    model: DM4310
+  - index: 13
+    joint: rm_femur_joint
+    bus: right
+    command_id: 0x22
+    feedback_id: 0x27
+    model: DM4310
+  - index: 14
+    joint: rm_tibia_joint
+    bus: right
+    command_id: 0x23
+    feedback_id: 0x28
+    model: DM4310
+  - index: 15
+    joint: rr_coxa_joint
+    bus: right
+    command_id: 0x31
+    feedback_id: 0x36
+    model: DM4310
+  - index: 16
+    joint: rr_femur_joint
+    bus: right
+    command_id: 0x32
+    feedback_id: 0x37
+    model: DM4310
+  - index: 17
+    joint: rr_tibia_joint
+    bus: right
+    command_id: 0x33
+    feedback_id: 0x38
+    model: DM4310

@@ -1,0 +1,11 @@
+gmake[1]: 警告：文件“CMakeFiles/Makefile2”的修改时间在未来 2.2 秒后
+gmake[2]: 警告：文件“CMakeFiles/hexapod_system_hardware.dir/flags.make”的修改时间在未来 1.2 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/hexapod_system_hardware.dir/flags.make”的修改时间在未来 1.1 秒后
+/usr/bin/ld: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_bus_config.a(motor_bus_config.cpp.o): warning: relocation against `_ZTVN4YAML9ExceptionE' in read-only section `.text._ZN4YAML9ExceptionC2ERKNS_4MarkERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE[_ZN4YAML9ExceptionC5ERKNS_4MarkERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE]'
+/usr/bin/ld: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_bus_config.a(motor_bus_config.cpp.o): relocation R_X86_64_PC32 against symbol `_ZTISt13runtime_error@@GLIBCXX_3.4' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/ld: final link failed: bad value
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/hexapod_system_hardware.dir/build.make:232：libhexapod_system_hardware.so] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:141：CMakeFiles/hexapod_system_hardware.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

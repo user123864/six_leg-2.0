@@ -1,0 +1,10 @@
+[0.060s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'test-result', '--verbose']
+[0.060s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='test-result', test_result_base='build', all=False, result_files_only=False, verbose=True, delete=False, delete_yes=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x799848665300>, verb_extension=<colcon_test_result.verb.test_result.TestResultVerb object at 0x799848769870>, main=<bound method TestResultVerb.main of <colcon_test_result.verb.test_result.TestResultVerb object at 0x799848769870>>)
+[0.065s] Level 1:colcon.colcon_test_result.test_result:get_test_results(ctest)
+[0.160s] Level 1:colcon.colcon_test_result.test_result:get_test_results(xunit)
+[0.184s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_can/Testing/20261004-0641/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'
+[0.185s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_can/Testing/20261004-0659/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'
+[0.188s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_can/Testing/20261004-0736/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'
+[0.190s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_can/Testing/20261004-0908/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'
+[0.191s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_can/Testing/20261004-1125/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'
+[0.208s] DEBUG:colcon.colcon_test_result.test_result.xunit:Skipping 'build/hexapod_description/Testing/20261004-0612/Test.xml': the root tag is neither 'testsuite' nor 'testsuites'

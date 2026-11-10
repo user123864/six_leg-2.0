@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<library path="hexapod_system_hardware">
+  <class
+    name="hexapod_hardware/HexapodSystemHardware"
+    type="hexapod_hardware::HexapodSystemHardware"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>
+      ros2_control system interface for the 18-joint hexapod robot.
+    </description>
+  </class>
+</library>

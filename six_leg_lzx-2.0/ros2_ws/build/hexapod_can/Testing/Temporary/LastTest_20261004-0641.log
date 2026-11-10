@@ -1,0 +1,19 @@
+Start testing: Oct 04 14:41 CST
+----------------------------------------------------------
+1/1 Testing: motor_can_converter
+1/1 Test: motor_can_converter
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_can_converter" start time: Oct 04 14:41 CST
+Output:
+----------------------------------------------------------
+motor_can_converter tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"motor_can_converter" end time: Oct 04 14:41 CST
+"motor_can_converter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 04 14:41 CST

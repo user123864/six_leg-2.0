@@ -1,0 +1,18 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from hexapod_interfaces/msg/MotorCommandArray.msg
+// generated code does not contain a copyright notice
+
+#include "hexapod_interfaces/msg/MotorCommand.idl"
+#include "std_msgs/msg/Header.idl"
+
+module hexapod_interfaces {
+  module msg {
+    @verbatim (language="comment", text=
+      "A complete, atomic command for all 18 motors.")
+    struct MotorCommandArray {
+      std_msgs::msg::Header header;
+
+      sequence<hexapod_interfaces::msg::MotorCommand> commands;
+    };
+  };
+};
