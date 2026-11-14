@@ -1,6 +1,0 @@
-[0.000000] (-) TimerEvent: {}
-[0.000433] (hexapod_hardware) JobQueued: {'identifier': 'hexapod_hardware', 'dependencies': OrderedDict([('hexapod_hardware', '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware')])}
-[0.000544] (hexapod_hardware) JobStarted: {'identifier': 'hexapod_hardware'}
-[0.098849] (-) TimerEvent: {}
-[0.151117] (hexapod_hardware) JobEnded: {'identifier': 'hexapod_hardware', 'rc': 0}
-[0.152752] (-) EventReactorShutdown: {}

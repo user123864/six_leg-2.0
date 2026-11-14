@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/test_dual_can_motor_manager.dir/test/test_dual_can_motor_manager.cpp.o -o test_dual_can_motor_manager  libdual_can_motor_manager.a libmotor_bus_config.a /usr/lib/x86_64-linux-gnu/libyaml-cpp.so.0.7.0 libmotor_can_converter.a libsocket_can_interface.a 

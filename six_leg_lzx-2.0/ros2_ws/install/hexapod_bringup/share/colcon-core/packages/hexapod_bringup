@@ -1,1 +1,0 @@
-controller_manager:hexapod_controllers:hexapod_description:hexapod_hardware:joint_state_broadcaster:launch:launch_ros:robot_state_publisher:ros2controlcli:xacro

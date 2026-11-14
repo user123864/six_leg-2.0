@@ -1,2 +1,0 @@
-bringup_contract 3 0.0245867
----

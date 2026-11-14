@@ -1,3 +1,0 @@
-Errors while running CTest
-Output from these tests are in: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/Testing/Temporary/LastTest.log
-Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

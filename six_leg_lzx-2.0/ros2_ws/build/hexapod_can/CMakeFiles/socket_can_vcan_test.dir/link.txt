@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/socket_can_vcan_test.dir/tools/socket_can_vcan_test.cpp.o -o socket_can_vcan_test  libsocket_can_interface.a 

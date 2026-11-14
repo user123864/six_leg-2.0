@@ -1,6 +1,0 @@
-motor_can_converter 6 0.00325102
-motor_mapping 5 0.0115223
-socket_can_interface 4 0.00394195
-motor_bus_config 3 0.00896339
-dual_can_motor_manager 3 0.00796435
----

@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/test_motor_can_converter.dir/test/test_motor_can_converter.cpp.o -o test_motor_can_converter  libmotor_can_converter.a 

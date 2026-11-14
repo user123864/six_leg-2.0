@@ -1,2 +1,0 @@
-/usr/bin/ar qc libdual_can_motor_manager.a CMakeFiles/dual_can_motor_manager.dir/src/dual_can_motor_manager.cpp.o
-/usr/bin/ranlib libdual_can_motor_manager.a

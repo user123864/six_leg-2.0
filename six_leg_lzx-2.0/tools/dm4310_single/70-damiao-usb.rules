@@ -1,3 +1,0 @@
-# Load before 73-seat-late.rules so its uaccess builtin can grant the ACL.
-# Local logged-in desktop user, single-channel DaMiao USB2CANFD only.
-SUBSYSTEM=="usb", ATTR{idVendor}=="34b7", ATTR{idProduct}=="6877", TAG+="uaccess"
