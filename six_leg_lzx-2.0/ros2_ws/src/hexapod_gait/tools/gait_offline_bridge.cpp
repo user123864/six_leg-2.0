@@ -1,5 +1,5 @@
 // Headless validation adapter. This executable has no ROS or CAN side effects.
-#include "hexapod_gait/tripod_gait.hpp"
+#include "hexapod_gait/joint_space_control.hpp"
 #include <hexapod_model/robot_model.hpp>
 #include <hexapod_safety/safety_supervisor.hpp>
 
@@ -55,11 +55,8 @@ int main(int argc, char ** argv)
     }
     std::string trailing;
     if (initial >> trailing) {throw std::invalid_argument("Unexpected initialization fields");}
-    hexapod_gait::FootPositions neutral;
-    for (int leg = 0; leg < 6; ++leg) {
-      neutral[leg] = model.forward_kinematics(
-        static_cast<hexapod_model::Leg>(leg), seed.segment<3>(leg * 3));
-    }
+    const auto neutral = hexapod_gait::neutral_feet(model, seed);
+    hexapod_gait::JointSpaceControl joint_control(model, seed, gain_settings);
     hexapod_gait::Config config;
     config.step_height = 0.008;
     hexapod_gait::TripodGait gait(neutral, config);
@@ -90,55 +87,11 @@ int main(int argc, char ** argv)
       auto target = reference(gait, scenario, now * 1.0e-9, dt);
       if (fault == 4) {target.feet[0].position.x() += 2.0;}
 
-      bool ik_ok = true;
-      double maximum_residual = 0.0;
-      hexapod_safety::CommandSet command;
-      for (int leg = 0; leg < 6; ++leg) {
-        const auto id = static_cast<hexapod_model::Leg>(leg);
-        const auto solution = model.inverse_kinematics(
-          id, target.feet[leg].position, seed.segment<3>(leg * 3));
-        maximum_residual = std::max(maximum_residual, solution.position_error);
-        ik_ok = ik_ok && solution.converged();
-        if (!solution.converged()) {continue;}
-        seed.segment<3>(leg * 3) = solution.joint_positions;
-        const Eigen::Matrix3d jacobian = model.leg_jacobian(id, solution.joint_positions);
-        Eigen::Matrix3d normal = jacobian * jacobian.transpose();
-        normal.diagonal().array() += 1.0e-8;
-        const Eigen::Vector3d velocity =
-          jacobian.transpose() * normal.ldlt().solve(target.feet[leg].velocity);
-        for (int local = 0; local < 3; ++local) {
-          command.joints[leg * 3 + local] = {
-            solution.joint_positions[local], velocity[local], 0.0,
-            gain_settings.joints[leg * 3 + local].kp,
-            gain_settings.joints[leg * 3 + local].kd};
-        }
-      }
-
-      // A small quasi-static feedforward for the offline baseline, not WBC.
-      // Gravity minus J^T times smoothly shared vertical support forces.
-      const auto dynamics = model.dynamics(state);
-      const auto kinematics = model.kinematics(state);
-      std::array<double, 6> weights{};
-      double weight_sum = 0.0;
-      for (int leg = 0; leg < 6; ++leg) {
-        if (!target.feet[leg].contact) {continue;}
-        double window = 1.0;
-        if (scenario == "walk") {
-          const double sine = std::sin(
-            3.14159265358979323846 * target.feet[leg].phase / config.duty_factor);
-          window = (1.0 - target.activation) + target.activation * sine * sine;
-        }
-        weights[leg] = window;
-        weight_sum += window;
-      }
-      if (!(weight_sum > 0.0)) {throw std::runtime_error("No planned support force");}
+      const auto control = joint_control.compute(state, target, config, scenario == "walk");
+      const bool ik_ok = control.ik_ok;
+      const double maximum_residual = control.maximum_ik_error;
+      const auto & command = control.command;
       for (int joint = 0; joint < 18; ++joint) {
-        double effort = dynamics.gravity[6 + joint];
-        for (int leg = 0; leg < 6; ++leg) {
-          const double force = dynamics.total_mass * 9.81 * weights[leg] / weight_sum;
-          effort -= kinematics.contact_jacobian(leg * 3 + 2, joint + 6) * force;
-        }
-        command.joints[joint].effort = effort;
         inputs.joints[joint].position = state.joint_positions[joint];
         inputs.joints[joint].velocity = state.joint_velocities[joint];
         inputs.joints[joint].available = true;

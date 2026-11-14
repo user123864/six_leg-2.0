@@ -1,4 +1,8 @@
 @PACKAGE_INIT@
 include(CMakeFindDependencyMacro)
 find_dependency(Eigen3)
+if(@HEXAPOD_GAIT_BUILD_OFFLINE@ OR @HEXAPOD_GAIT_BUILD_MODEL_CONTROL@)
+  find_dependency(hexapod_model)
+  find_dependency(hexapod_safety)
+endif()
 include("${CMAKE_CURRENT_LIST_DIR}/export_hexapod_gait.cmake")

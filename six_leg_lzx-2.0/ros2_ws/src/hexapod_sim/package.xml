@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hexapod_sim</name>
+  <version>0.1.0</version>
+  <description>Headless MuJoCo ros2_control hardware for the canonical hexapod.</description>
+  <maintainer email="lzx@todo.todo">lzx</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ament_index_cpp</depend>
+  <depend>hardware_interface</depend>
+  <depend>hexapod_safety</depend>
+  <depend>hexapod_interfaces</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <exec_depend>hexapod_bringup</exec_depend>
+  <exec_depend>hexapod_description</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <test_depend>python3</test_depend>
+  <test_depend>xacro</test_depend>
+  <test_depend>rclpy</test_depend>
+  <test_depend>controller_manager_msgs</test_depend>
+  <test_depend>hexapod_interfaces</test_depend>
+  <test_depend>sensor_msgs</test_depend>
+  <test_depend>std_msgs</test_depend>
+  <test_depend>ament_index_python</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

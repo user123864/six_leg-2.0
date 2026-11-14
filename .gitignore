@@ -1,0 +1,46 @@
+# ROS / CMake output and local validation records
+build/
+install/
+log/
+logs/
+dist/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+*.o
+*.a
+*.so
+*.out
+six_leg_lzx-2.0/ros2_ws/build*/
+six_leg_lzx-2.0/ros2_ws/install*/
+six_leg_lzx-2.0/ros2_ws/log*/
+six_leg_lzx-2.0/ros2_ws/validation/
+six_leg_lzx-2.0/third_party/mujoco-*/
+six_leg_lzx-2.0/third_party/python-runtime/
+
+# Python / editor caches and temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-*/
+venv/
+.cache/
+*.swp
+*~
+.DS_Store
+.workbuddy/
+
+# Local credentials and private key material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa
+id_ed25519
+.ssh/
+.aws/
+credentials.json
+tokens.json
