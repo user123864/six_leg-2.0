@@ -1,0 +1,28 @@
+[0.179s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins PYTHONPATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.214s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.215s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.217s]    Site: ubuntu2204-virtual-machine
+[0.217s]    Build name: (empty)
+[0.217s]  Add coverage exclude regular expressions.
+[0.218s] Create new tag: 20261004-1220 - Experimental
+[0.220s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.221s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup/CTestConfiguration.ini
+[0.222s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup
+[0.222s] Constructing a list of tests
+[0.224s] Done constructing a list of tests
+[0.225s] Updating test list for fixtures
+[0.225s] Added 0 tests to meet fixture requirements
+[0.226s] Checking test dependency graph...
+[0.227s] Checking test dependency graph end
+[0.230s] test 1
+[0.230s]     Start 1: bringup_contract
+[0.231s] 
+[0.233s] 1: Test command: /usr/bin/python3 "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/test/check_bringup_contract.py" "--controllers" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/config/controllers.yaml" "--launch" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_bringup/launch/control.launch.py"
+[0.234s] 1: Test timeout computed to be: 30
+[0.283s] 1: bringup contract passed: 500 Hz dry-run manager, state broadcaster and named motor command controller
+[0.289s] 1/1 Test #1: bringup_contract .................   Passed    0.06 sec
+[0.294s] 
+[0.297s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+[0.298s] 
+[0.299s] Total Test time (real) =   0.07 sec
+[0.301s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_bringup' returned '0': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_bringup:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_controllers/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins PYTHONPATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

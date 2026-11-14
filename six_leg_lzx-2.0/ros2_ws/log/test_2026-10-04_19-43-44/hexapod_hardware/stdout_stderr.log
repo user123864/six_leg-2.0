@@ -1,0 +1,30 @@
+UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware/CTestConfiguration.ini
+Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware/CTestConfiguration.ini
+   Site: ubuntu2204-virtual-machine
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261004-1143 - Experimental
+UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware/CTestConfiguration.ini
+Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware/CTestConfiguration.ini
+Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: hexapod_system_hardware
+
+1: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware/test_hexapod_system_hardware
+1: Test timeout computed to be: 10000000
+1: [INFO] [1791114225.308465861] [hexapod_system_hardware]: Initialized 18-joint hardware interface in dry-run mode; CAN I/O is disabled
+1: [ERROR] [1791114225.308721124] [hexapod_system_hardware]: This hardware skeleton requires <param name="dry_run">true</param>
+1: [ERROR] [1791114225.308761270] [hexapod_system_hardware]: Joint 0 must be 'lf_coxa_joint', received 'wrong_joint'
+1: [ERROR] [1791114225.308817551] [hexapod_system_hardware]: Joint 'lf_coxa_joint' must expose position, velocity, effort, kp and kd command interfaces
+1: hexapod_system_hardware tests passed
+1/1 Test #1: hexapod_system_hardware ..........   Passed    0.05 sec
+
+[0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+
+Total Test time (real) =   0.06 sec

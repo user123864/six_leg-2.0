@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/test_socket_can_interface.dir/test/test_socket_can_interface.cpp.o -o test_socket_can_interface  libsocket_can_interface.a 

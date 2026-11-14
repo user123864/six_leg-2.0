@@ -1,0 +1,21 @@
+gmake[1]: 警告：文件“CMakeFiles/Makefile2”的修改时间在未来 0.061 秒后
+gmake[2]: 警告：文件“CMakeFiles/motor_can_converter.dir/progress.make”的修改时间在未来 0.051 秒后
+gmake[2]: 警告：文件“CMakeFiles/socket_can_interface.dir/progress.make”的修改时间在未来 0.049 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/motor_can_converter.dir/compiler_depend.make”的修改时间在未来 0.83 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/socket_can_interface.dir/compiler_depend.make”的修改时间在未来 0.76 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/test_motor_can_converter.dir/compiler_depend.make”的修改时间在未来 0.41 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+gmake[2]: 警告：文件“CMakeFiles/test_socket_can_interface.dir/compiler_depend.make”的修改时间在未来 0.1 秒后
+gmake[2]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+[01m[K/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/tools/socket_can_vcan_test.cpp:[m[K In function ‘[01m[Kbool {anonymous}::frames_equal(const hexapod_can::CanFrame&, const hexapod_can::CanFrame&)[m[K’:
+[01m[K/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/tools/socket_can_vcan_test.cpp:32:15:[m[K [01;31m[Kerror: [m[K‘[01m[Kequal_n[m[K’ is not a member of ‘[01m[Kstd[m[K’; did you mean ‘[01m[Kequal_to[m[K’?
+   32 |          std::[01;31m[Kequal_n[m[K(actual.data.begin(), actual.dlc, expected.data.begin());
+      |               [01;31m[K^~~~~~~[m[K
+      |               [32m[Kequal_to[m[K
+gmake[2]: *** [CMakeFiles/socket_can_vcan_test.dir/build.make:76：CMakeFiles/socket_can_vcan_test.dir/tools/socket_can_vcan_test.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:197：CMakeFiles/socket_can_vcan_test.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

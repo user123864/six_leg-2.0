@@ -1,0 +1,62 @@
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description
+gmake[1]: 警告：文件“CMakeFiles/Makefile2”的修改时间在未来 0.16 秒后
+gmake[1]: 警告：检测到时钟错误。您的构建版本可能是不完整的。
+-- Install configuration: ""
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/config
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/config/joint_order.yaml
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/launch
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/launch/display.launch.py
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/base_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lf_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lf_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lf_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lm_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lm_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lm_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lr_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lr_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/lr_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rf_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rf_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rf_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rm_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rm_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rm_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rr_coxa_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rr_femur_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/meshes/rr_tibia_link.STL
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/mujoco
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/mujoco/generated
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/mujoco/generated/README.md
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/mujoco/hexapod_dynamic.xml
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/mujoco/README.md
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/rviz
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/rviz/hexapod.rviz
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/hexapod.ros2_control.xacro
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/hexapod.urdf.xacro
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors/camera_mount.xacro
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors/foot_frame.xacro
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors/imu.xacro
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors/lidar_mount.xacro
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/urdf/sensors/README.md
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/ament_index/resource_index/package_run_dependencies/hexapod_description
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/ament_index/resource_index/parent_prefix_path/hexapod_description
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/environment/ament_prefix_path.sh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/environment/ament_prefix_path.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/environment/path.sh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/environment/path.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/local_setup.bash
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/local_setup.sh
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/local_setup.zsh
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/local_setup.dsv
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/package.dsv
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/ament_index/resource_index/packages/hexapod_description
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/cmake/hexapod_descriptionConfig.cmake
+-- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/cmake/hexapod_descriptionConfig-version.cmake
+-- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description/share/hexapod_description/package.xml

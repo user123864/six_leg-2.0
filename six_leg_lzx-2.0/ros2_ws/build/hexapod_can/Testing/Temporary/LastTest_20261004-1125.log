@@ -1,0 +1,83 @@
+Start testing: Oct 04 19:25 CST
+----------------------------------------------------------
+1/5 Testing: motor_can_converter
+1/5 Test: motor_can_converter
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_can_converter" start time: Oct 04 19:25 CST
+Output:
+----------------------------------------------------------
+motor_can_converter tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"motor_can_converter" end time: Oct 04 19:25 CST
+"motor_can_converter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: motor_bus_config
+2/5 Test: motor_bus_config
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_bus_config" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_bus_config" start time: Oct 04 19:25 CST
+Output:
+----------------------------------------------------------
+motor_bus_config tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"motor_bus_config" end time: Oct 04 19:25 CST
+"motor_bus_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: socket_can_interface
+3/5 Test: socket_can_interface
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_socket_can_interface"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"socket_can_interface" start time: Oct 04 19:25 CST
+Output:
+----------------------------------------------------------
+socket_can_interface tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"socket_can_interface" end time: Oct 04 19:25 CST
+"socket_can_interface" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: dual_can_motor_manager
+4/5 Test: dual_can_motor_manager
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_dual_can_motor_manager" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"dual_can_motor_manager" start time: Oct 04 19:25 CST
+Output:
+----------------------------------------------------------
+dual_can_motor_manager tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"dual_can_motor_manager" end time: Oct 04 19:25 CST
+"dual_can_motor_manager" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: motor_mapping
+5/5 Test: motor_mapping
+Command: "/usr/bin/python3" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/test/test_motor_mapping.py" "--config" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+"motor_mapping" start time: Oct 04 19:25 CST
+Output:
+----------------------------------------------------------
+Motor mapping validation passed: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_can/config/motors.yaml
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"motor_mapping" end time: Oct 04 19:25 CST
+"motor_mapping" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 04 19:25 CST

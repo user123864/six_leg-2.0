@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="hexapod_imu_frame" params="parent frame joint xyz rpy">
+    <link name="${frame}" />
+    <joint name="${joint}" type="fixed">
+      <origin xyz="${xyz}" rpy="${rpy}" />
+      <parent link="${parent}" />
+      <child link="${frame}" />
+    </joint>
+  </xacro:macro>
+</robot>

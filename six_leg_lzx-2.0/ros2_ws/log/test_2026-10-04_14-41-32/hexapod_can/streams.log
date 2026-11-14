@@ -1,0 +1,28 @@
+[0.133s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.202s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.203s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.205s]    Site: ubuntu2204-virtual-machine
+[0.206s]    Build name: (empty)
+[0.207s]  Add coverage exclude regular expressions.
+[0.208s] Create new tag: 20261004-0641 - Experimental
+[0.209s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.210s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/CTestConfiguration.ini
+[0.210s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+[0.210s] Constructing a list of tests
+[0.211s] Done constructing a list of tests
+[0.211s] Updating test list for fixtures
+[0.212s] Added 0 tests to meet fixture requirements
+[0.212s] Checking test dependency graph...
+[0.213s] Checking test dependency graph end
+[0.213s] test 1
+[0.214s]     Start 1: motor_can_converter
+[0.215s] 
+[0.216s] 1: Test command: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can/test_motor_can_converter
+[0.217s] 1: Test timeout computed to be: 10000000
+[0.224s] 1: motor_can_converter tests passed
+[0.228s] 1/1 Test #1: motor_can_converter ..............   Passed    0.02 sec
+[0.235s] 
+[0.238s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+[0.239s] 
+[0.241s] Total Test time (real) =   0.03 sec
+[0.244s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can' returned '0': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

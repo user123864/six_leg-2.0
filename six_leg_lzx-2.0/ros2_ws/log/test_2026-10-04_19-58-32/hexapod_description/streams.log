@@ -1,0 +1,28 @@
+[0.099s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.127s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.129s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.129s]    Site: ubuntu2204-virtual-machine
+[0.130s]    Build name: (empty)
+[0.135s]  Add coverage exclude regular expressions.
+[0.138s] Create new tag: 20261004-1158 - Experimental
+[0.140s] UpdateCTestConfiguration  from :/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.141s] Parse Config file:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description/CTestConfiguration.ini
+[0.142s] Test project /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description
+[0.144s] Constructing a list of tests
+[0.145s] Done constructing a list of tests
+[0.146s] Updating test list for fixtures
+[0.147s] Added 0 tests to meet fixture requirements
+[0.148s] Checking test dependency graph...
+[0.148s] Checking test dependency graph end
+[0.149s] test 1
+[0.150s]     Start 1: description_contract
+[0.151s] 
+[0.152s] 1: Test command: /usr/bin/python3 "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py" "--xacro-executable" "/opt/ros/humble/bin/xacro" "--xacro" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/urdf/hexapod.urdf.xacro" "--mjcf" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/mujoco/hexapod_dynamic.xml" "--mesh-dir" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/meshes"
+[0.154s] 1: Test timeout computed to be: 30
+[0.277s] 1: description contract passed: 18 joints, ros2_control interfaces, 19 meshes, 6 feet, IMU, URDF/MJCF limits
+[0.281s] 1/1 Test #1: description_contract .............   Passed    0.14 sec
+[0.286s] 
+[0.287s] [0;32m100% tests passed[0;0m, 0 tests failed[0;0m out of 1
+[0.289s] 
+[0.290s] Total Test time (real) =   0.15 sec
+[0.293s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description' returned '0': AMENT_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_description:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can LD_LIBRARY_PATH=/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_hardware/lib:/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/share/gazebo/../../lib/x86_64-linux-gnu/gazebo-11/plugins /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

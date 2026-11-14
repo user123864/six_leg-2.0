@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmotor_can_converter.a CMakeFiles/motor_can_converter.dir/src/motor_can_converter.cpp.o
+/usr/bin/ranlib libmotor_can_converter.a

@@ -1,0 +1,4 @@
+Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware -- -j2 -l2
+Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware -- -j2 -l2
+Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware
+Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_hardware

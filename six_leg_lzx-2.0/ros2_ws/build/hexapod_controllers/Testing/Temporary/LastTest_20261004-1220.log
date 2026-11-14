@@ -1,0 +1,19 @@
+Start testing: Oct 04 20:20 CST
+----------------------------------------------------------
+1/1 Testing: motor_command_controller
+1/1 Test: motor_command_controller
+Command: "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_controllers/test_motor_command_controller"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_controllers
+"motor_command_controller" start time: Oct 04 20:20 CST
+Output:
+----------------------------------------------------------
+motor_command_controller tests passed
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"motor_command_controller" end time: Oct 04 20:20 CST
+"motor_command_controller" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 04 20:20 CST

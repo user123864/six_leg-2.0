@@ -1,0 +1,60 @@
+[0.049s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can -- -j2 -l2
+[0.735s] [35m[1mConsolidate compiler generated dependencies of target motor_can_converter[0m
+[0.929s] [ 10%] Built target socket_can_interface
+[1.031s] [ 20%] Built target motor_can_converter
+[1.347s] [ 30%] Built target socket_can_vcan_test
+[1.426s] [ 40%] Built target test_socket_can_interface
+[1.619s] [35m[1mConsolidate compiler generated dependencies of target motor_bus_config[0m
+[1.694s] [35m[1mConsolidate compiler generated dependencies of target test_motor_can_converter[0m
+[1.961s] [ 50%] Built target test_motor_can_converter
+[1.977s] [ 60%] Built target motor_bus_config
+[2.195s] [35m[1mConsolidate compiler generated dependencies of target dual_can_motor_manager[0m
+[2.196s] [35m[1mConsolidate compiler generated dependencies of target test_motor_bus_config[0m
+[2.422s] [ 70%] Built target dual_can_motor_manager
+[2.496s] [ 80%] Built target test_motor_bus_config
+[2.639s] [35m[1mConsolidate compiler generated dependencies of target dual_can_motor_manager_vcan_test[0m
+[2.714s] [35m[1mConsolidate compiler generated dependencies of target test_dual_can_motor_manager[0m
+[2.967s] [ 90%] Built target dual_can_motor_manager_vcan_test
+[2.991s] [100%] Built target test_dual_can_motor_manager
+[3.078s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can -- -j2 -l2
+[3.156s] Invoking command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can
+[3.225s] -- Install configuration: ""
+[3.227s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include
+[3.228s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can
+[3.231s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/can_frame.h
+[3.233s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/dual_can_motor_manager.h
+[3.233s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/motor_bus_config.h
+[3.234s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/motor_can_converter.h
+[3.235s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/include/hexapod_can/socket_can_interface.h
+[3.237s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/config
+[3.238s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/config/motors.yaml
+[3.240s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_can_converter.a
+[3.242s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libmotor_bus_config.a
+[3.253s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libsocket_can_interface.a
+[3.254s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/libdual_can_motor_manager.a
+[3.266s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/hexapod_can/socket_can_vcan_test
+[3.268s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/lib/hexapod_can/dual_can_motor_manager_vcan_test
+[3.270s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/library_path.sh
+[3.272s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/library_path.dsv
+[3.275s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/package_run_dependencies/hexapod_can
+[3.277s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/parent_prefix_path/hexapod_can
+[3.279s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/ament_prefix_path.sh
+[3.281s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/ament_prefix_path.dsv
+[3.282s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/path.sh
+[3.284s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/environment/path.dsv
+[3.285s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.bash
+[3.287s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.sh
+[3.288s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.zsh
+[3.290s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/local_setup.dsv
+[3.298s] -- Installing: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/package.dsv
+[3.305s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/ament_index/resource_index/packages/hexapod_can
+[3.314s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport.cmake
+[3.316s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/export_hexapod_canExport-noconfig.cmake
+[3.317s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_targets-extras.cmake
+[3.318s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_dependencies-extras.cmake
+[3.320s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_include_directories-extras.cmake
+[3.322s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/ament_cmake_export_libraries-extras.cmake
+[3.324s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/hexapod_canConfig.cmake
+[3.327s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/cmake/hexapod_canConfig-version.cmake
+[3.329s] -- Up-to-date: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/install/hexapod_can/share/hexapod_can/package.xml
+[3.330s] Invoked command in '/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_can

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+    ros2_control contract shared by the controller manager and
+    hexapod_hardware. Keep the joint order aligned with joint_order.yaml.
+  -->
+  <xacro:macro name="hexapod_control_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <command_interface name="kp" />
+      <command_interface name="kd" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro
+    name="hexapod_ros2_control"
+    params="dry_run motor_config left_can_interface right_can_interface">
+    <ros2_control name="HexapodSystem" type="system">
+      <hardware>
+        <plugin>hexapod_hardware/HexapodSystemHardware</plugin>
+        <!-- Xacro formats booleans as True/False; emit the lowercase strings
+             expected by the hardware plugin and ros2_control parameters. -->
+        <xacro:if value="${dry_run}">
+          <param name="dry_run">true</param>
+        </xacro:if>
+        <xacro:unless value="${dry_run}">
+          <param name="dry_run">false</param>
+        </xacro:unless>
+        <param name="motor_config">${motor_config}</param>
+        <param name="left_can_interface">${left_can_interface}</param>
+        <param name="right_can_interface">${right_can_interface}</param>
+      </hardware>
+
+      <xacro:hexapod_control_joint name="lf_coxa_joint" />
+      <xacro:hexapod_control_joint name="lf_femur_joint" />
+      <xacro:hexapod_control_joint name="lf_tibia_joint" />
+      <xacro:hexapod_control_joint name="lm_coxa_joint" />
+      <xacro:hexapod_control_joint name="lm_femur_joint" />
+      <xacro:hexapod_control_joint name="lm_tibia_joint" />
+      <xacro:hexapod_control_joint name="lr_coxa_joint" />
+      <xacro:hexapod_control_joint name="lr_femur_joint" />
+      <xacro:hexapod_control_joint name="lr_tibia_joint" />
+      <xacro:hexapod_control_joint name="rf_coxa_joint" />
+      <xacro:hexapod_control_joint name="rf_femur_joint" />
+      <xacro:hexapod_control_joint name="rf_tibia_joint" />
+      <xacro:hexapod_control_joint name="rm_coxa_joint" />
+      <xacro:hexapod_control_joint name="rm_femur_joint" />
+      <xacro:hexapod_control_joint name="rm_tibia_joint" />
+      <xacro:hexapod_control_joint name="rr_coxa_joint" />
+      <xacro:hexapod_control_joint name="rr_femur_joint" />
+      <xacro:hexapod_control_joint name="rr_tibia_joint" />
+    </ros2_control>
+  </xacro:macro>
+</robot>

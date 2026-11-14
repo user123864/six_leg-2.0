@@ -1,0 +1,1128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hexapod">
+  <xacro:arg name="hardware_dry_run" default="true" />
+  <xacro:arg
+    name="hardware_motor_config"
+    default="$(find hexapod_can)/config/motors.yaml" />
+  <xacro:arg name="hardware_left_can_interface" default="vcan0" />
+  <xacro:arg name="hardware_right_can_interface" default="vcan1" />
+
+  <xacro:include filename="hexapod.ros2_control.xacro" />
+  <xacro:include filename="sensors/foot_frame.xacro" />
+  <xacro:include filename="sensors/imu.xacro" />
+  <xacro:include filename="sensors/camera_mount.xacro" />
+  <xacro:include filename="sensors/lidar_mount.xacro" />
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.000240 -0.000242 -0.024129"
+        rpy="0 0 0" />
+      <mass
+        value="1.906" />
+      <inertia
+        ixx="0.002864540"
+        ixy="0.000004337"
+        ixz="-0.000020061"
+        iyy="0.005624038"
+        iyz="-0.000019650"
+        izz="0.006558946" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="lf_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007361 -0.000157 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183825"
+        ixy="-0.000008771"
+        ixz="-0.000006392"
+        iyy="0.000328929"
+        iyz="-0.000000307"
+        izz="0.000338756" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lf_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="0.12182 0.07682 -0.026"
+      rpy="0 0 0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="lf_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lf_femur_link">
+    <inertial>
+      <origin
+        xyz="0.011383 -0.000001 -0.000271"
+        rpy="0 0 0" />
+      <mass
+        value="0.379" />
+      <inertia
+        ixx="0.000172759"
+        ixy="-0.000000073"
+        ixz="0.000020368"
+        iyy="0.000510992"
+        iyz="0.000000007"
+        izz="0.000492890" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.77647 0.75686 0.73725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lf_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.090022 6.0008E-05 -0.002"
+      rpy="1.5708 0.017428 0.022885" />
+    <parent
+      link="lf_coxa_link" />
+    <child
+      link="lf_femur_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lf_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029861 0.000055 -0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241034"
+        ixy="-0.000000795"
+        ixz="0.000026377"
+        iyy="0.001682197"
+        iyz="0.000000487"
+        izz="0.001622063" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lf_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lf_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.12 0 0"
+      rpy="0 0 -0.0038797" />
+    <parent
+      link="lf_femur_link" />
+    <child
+      link="lf_tibia_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lm_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007361 -0.000157 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183825"
+        ixy="-0.000008771"
+        ixz="-0.000006392"
+        iyy="0.000328929"
+        iyz="-0.000000307"
+        izz="0.000338756" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lm_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.125 -0.026"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lm_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lm_femur_link">
+    <inertial>
+      <origin
+        xyz="0.011383 -0.000001 -0.000271"
+        rpy="0 0 0" />
+      <mass
+        value="0.379" />
+      <inertia
+        ixx="0.000172759"
+        ixy="-0.000000073"
+        ixz="0.000020368"
+        iyy="0.000510992"
+        iyz="0.000000007"
+        izz="0.000492890" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lm_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.0045638 0.089906 -0.002"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="lm_coxa_link" />
+    <child
+      link="lm_femur_link" />
+    <axis
+      xyz="0.028496 0 -0.99959" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lm_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029861 0.000055 -0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241034"
+        ixy="-0.000000795"
+        ixz="0.000026377"
+        iyy="0.001682197"
+        iyz="0.000000487"
+        izz="0.001622063" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lm_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lm_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.11994 -0.0014411 0.0034193"
+      rpy="-0.0001422 -0.028499 0.0049902" />
+    <parent
+      link="lm_femur_link" />
+    <child
+      link="lm_tibia_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lr_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007361 -0.000157 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183825"
+        ixy="-0.000008771"
+        ixz="-0.000006392"
+        iyy="0.000328929"
+        iyz="-0.000000307"
+        izz="0.000338756" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lr_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="-0.12182 0.07682 -0.026"
+      rpy="0 0 2.3562" />
+    <parent
+      link="base_link" />
+    <child
+      link="lr_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lr_femur_link">
+    <inertial>
+      <origin
+        xyz="0.011383 -0.000001 -0.000271"
+        rpy="0 0 0" />
+      <mass
+        value="0.379" />
+      <inertia
+        ixx="0.000172759"
+        ixy="-0.000000073"
+        ixz="0.000020368"
+        iyy="0.000510992"
+        iyz="0.000000007"
+        izz="0.000492890" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lr_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.090002 -0.0019232 -0.002"
+      rpy="1.5708 0.0039554 0.00085368" />
+    <parent
+      link="lr_coxa_link" />
+    <child
+      link="lr_femur_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="lr_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029861 0.000055 -0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241034"
+        ixy="-0.000000795"
+        ixz="0.000026377"
+        iyy="0.001682197"
+        iyz="0.000000487"
+        izz="0.001622063" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/lr_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lr_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.12 0 0"
+      rpy="0 0 0.027391" />
+    <parent
+      link="lr_femur_link" />
+    <child
+      link="lr_tibia_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rf_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007329 0.000089 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183463"
+        ixy="-0.000003803"
+        ixz="-0.000006127"
+        iyy="0.000329469"
+        iyz="-0.000000478"
+        izz="0.000338935" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rf_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="0.12182 -0.07682 -0.026"
+      rpy="0 0 -0.7854" />
+    <parent
+      link="base_link" />
+    <child
+      link="rf_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rf_femur_link">
+    <!--
+      The SolidWorks export placed this link in the RF coxa frame.  These
+      offsets preserve the zero-pose mesh while moving the link frame
+      to the recovered femur hinge already used by hexapod_dynamic.xml.
+    -->
+    <inertial>
+      <!-- MuJoCo keeps this body in the coxa frame with an offset hinge.
+           Express its corrected inertia in the recovered URDF hinge frame. -->
+      <origin
+        xyz="0.011382999620698 1.0089378341557e-06 0.000271000386709366"
+        rpy="1.50751279028626 -0.000153619337208477 1.57059000031869" />
+      <mass value="0.379" />
+      <inertia
+        ixx="0.000510992" ixy="0" ixz="0"
+        iyy="0.000494181" iyz="0" izz="0.000171468" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="-0.089977798770 -0.003386130131 0.001999952114"
+        rpy="1.57080000518 0.057152078068 -0.021254789887" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.089977798770 -0.003386130131 0.001999952114"
+        rpy="1.57080000518 0.057152078068 -0.021254789887" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rf_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.089852988952 0.003137641250 -0.005297692045"
+      rpy="-1.5708 0.021255 0.057152" />
+    <parent
+      link="rf_coxa_link" />
+    <child
+      link="rf_femur_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rf_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029815 0.000026 0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241087"
+        ixy="-0.000000397"
+        ixz="-0.000025959"
+        iyy="0.001683365"
+        iyz="-0.000000234"
+        izz="0.001623284" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rf_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rf_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.12 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="rf_femur_link" />
+    <child
+      link="rf_tibia_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rm_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007329 0.000089 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183463"
+        ixy="-0.000003803"
+        ixz="-0.000006127"
+        iyy="0.000329469"
+        iyz="-0.000000478"
+        izz="0.000338935" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rm_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.125 -0.026"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="rm_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rm_femur_link">
+    <inertial>
+      <origin
+        xyz="0.011383 0.000001 0.000271"
+        rpy="0 0 0" />
+      <mass
+        value="0.379" />
+      <inertia
+        ixx="0.000172759"
+        ixy="0.000000073"
+        ixz="-0.000020368"
+        iyy="0.000510992"
+        iyz="0.000000007"
+        izz="0.000492890" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rm_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.089983 -0.0026721 -0.002"
+      rpy="-1.5708 0.014221 -0.0074684" />
+    <parent
+      link="rm_coxa_link" />
+    <child
+      link="rm_femur_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rm_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029815 0.000026 0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241087"
+        ixy="-0.000000397"
+        ixz="-0.000025959"
+        iyy="0.001683365"
+        iyz="-0.000000234"
+        izz="0.001623284" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rm_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rm_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.12 0 0"
+      rpy="0 0 -0.0053422" />
+    <parent
+      link="rm_femur_link" />
+    <child
+      link="rm_tibia_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rr_coxa_link">
+    <inertial>
+      <origin
+        xyz="0.007329 0.000089 0.000298"
+        rpy="0 0 0" />
+      <mass
+        value="0.368" />
+      <inertia
+        ixx="0.000183463"
+        ixy="-0.000003803"
+        ixz="-0.000006127"
+        iyy="0.000329469"
+        iyz="-0.000000478"
+        izz="0.000338935" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_coxa_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_coxa_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rr_coxa_joint"
+    type="revolute">
+    <origin
+      xyz="-0.12182 -0.07682 -0.026"
+      rpy="0 0 -2.3562" />
+    <parent
+      link="base_link" />
+    <child
+      link="rr_coxa_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.0472"
+      upper="1.0472"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rr_femur_link">
+    <inertial>
+      <origin
+        xyz="0.011383 0.000001 0.000271"
+        rpy="0 0 0" />
+      <mass
+        value="0.379" />
+      <inertia
+        ixx="0.000172759"
+        ixy="0.000000073"
+        ixz="-0.000020368"
+        iyy="0.000510992"
+        iyz="0.000000007"
+        izz="0.000492890" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_femur_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_femur_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rr_femur_joint"
+    type="revolute">
+    <origin
+      xyz="0.089878 -0.005096 -0.002"
+      rpy="-1.5708 0.024912 -0.03442" />
+    <parent
+      link="rr_coxa_link" />
+    <child
+      link="rr_femur_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+  <link
+    name="rr_tibia_link">
+    <inertial>
+      <origin
+        xyz="0.029815 0.000026 0.004003"
+        rpy="0 0 0" />
+      <mass
+        value="0.439" />
+      <inertia
+        ixx="0.000241087"
+        ixy="-0.000000397"
+        ixz="-0.000025959"
+        iyy="0.001683365"
+        iyz="-0.000000234"
+        izz="0.001623284" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_tibia_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://hexapod_description/meshes/rr_tibia_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rr_tibia_joint"
+    type="revolute">
+    <origin
+      xyz="0.12 0 0"
+      rpy="0 0 0.017812" />
+    <parent
+      link="rr_femur_link" />
+    <child
+      link="rr_tibia_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-2.3562"
+      upper="2.3562"
+      effort="7"
+      velocity="20.94" />
+  </joint>
+
+  <!-- Stable frames consumed by state estimation and leg kinematics. -->
+  <xacro:hexapod_imu_frame
+    parent="base_link"
+    frame="imu_link"
+    joint="imu_joint"
+    xyz="-0.000240 -0.000242 -0.024129"
+    rpy="0 0 0" />
+
+  <xacro:hexapod_foot_frame parent="lf_tibia_link" frame="lf_foot_link" xyz="0.1728 0 -0.002" />
+  <xacro:hexapod_foot_frame parent="lm_tibia_link" frame="lm_foot_link" xyz="0.1728 0 -0.002" />
+  <xacro:hexapod_foot_frame parent="lr_tibia_link" frame="lr_foot_link" xyz="0.1728 0 -0.002" />
+  <xacro:hexapod_foot_frame parent="rf_tibia_link" frame="rf_foot_link" xyz="0.1728 0 0.002" />
+  <xacro:hexapod_foot_frame parent="rm_tibia_link" frame="rm_foot_link" xyz="0.1728 0 0.002" />
+  <xacro:hexapod_foot_frame parent="rr_tibia_link" frame="rr_foot_link" xyz="0.1728 0 0.002" />
+
+  <xacro:hexapod_ros2_control
+    dry_run="$(arg hardware_dry_run)"
+    motor_config="$(arg hardware_motor_config)"
+    left_can_interface="$(arg hardware_left_can_interface)"
+    right_can_interface="$(arg hardware_right_can_interface)" />
+</robot>
+
+

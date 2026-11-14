@@ -1,0 +1,26 @@
+Start testing: Oct 04 19:54 CST
+----------------------------------------------------------
+1/1 Testing: description_contract
+1/1 Test: description_contract
+Command: "/usr/bin/python3" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py" "--xacro-executable" "/opt/ros/humble/bin/xacro" "--xacro" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/urdf/hexapod.urdf.xacro" "--mjcf" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/mujoco/hexapod_dynamic.xml" "--mesh-dir" "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/meshes"
+Directory: /mnt/hgfs/six_leg_lzx-2.0/ros2_ws/build/hexapod_description
+"description_contract" start time: Oct 04 19:54 CST
+Output:
+----------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py", line 153, in <module>
+    main()
+  File "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py", line 88, in main
+    require(
+  File "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_description/test/check_description_contract.py", line 25, in require
+    raise AssertionError(message)
+AssertionError: ros2_control must default to dry_run=true
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Failed.
+"description_contract" end time: Oct 04 19:54 CST
+"description_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 04 19:54 CST

@@ -1,0 +1,7 @@
+{
+  "package_name": "hexapod_interfaces",
+  "non_idl_tuples": [
+    "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_interfaces:msg/MotorCommand.msg",
+    "/mnt/hgfs/six_leg_lzx-2.0/ros2_ws/src/hexapod_interfaces:msg/MotorCommandArray.msg"
+  ]
+}
