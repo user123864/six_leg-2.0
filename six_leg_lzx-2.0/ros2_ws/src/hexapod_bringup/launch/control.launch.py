@@ -11,6 +11,8 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     use_sim_time = LaunchConfiguration("use_sim_time")
     hardware_dry_run = LaunchConfiguration("hardware_dry_run")
+    hardware_plugin = LaunchConfiguration("hardware_plugin")
+    publish_base_truth = LaunchConfiguration("publish_base_truth")
     hardware_motor_config = LaunchConfiguration("hardware_motor_config")
     hardware_left_can_interface = LaunchConfiguration("hardware_left_can_interface")
     hardware_right_can_interface = LaunchConfiguration("hardware_right_can_interface")
@@ -30,6 +32,10 @@ def generate_launch_description():
                 description_file,
                 " hardware_dry_run:=",
                 hardware_dry_run,
+                " hardware_plugin:=",
+                hardware_plugin,
+                " publish_base_truth:=",
+                publish_base_truth,
                 " hardware_motor_config:=",
                 hardware_motor_config,
                 " hardware_left_can_interface:=",
@@ -95,6 +101,15 @@ def generate_launch_description():
                 "use_sim_time",
                 default_value="false",
                 description="Use the ROS simulation clock.",
+            ),
+            DeclareLaunchArgument(
+                "publish_base_truth", default_value="false",
+                description="Publish simulator-only base truth when supported by the selected plugin.",
+            ),
+            DeclareLaunchArgument(
+                "hardware_plugin",
+                default_value="hexapod_hardware/HexapodSystemHardware",
+                description="ros2_control plugin; use hexapod_sim/mujoco.launch.py for MuJoCo.",
             ),
             DeclareLaunchArgument(
                 "hardware_dry_run",

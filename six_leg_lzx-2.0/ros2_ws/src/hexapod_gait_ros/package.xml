@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>hexapod_gait_ros</name><version>0.1.0</version>
+  <description>Simulation-only cmd_vel to shared hexapod gait/model controller.</description>
+  <maintainer email="lzx@todo.todo">lzx</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ament_index_cpp</depend><depend>rclcpp</depend><depend>rcl_interfaces</depend>
+  <depend>geometry_msgs</depend><depend>sensor_msgs</depend><depend>std_msgs</depend>
+  <depend>hexapod_interfaces</depend><depend>hexapod_gait</depend><depend>hexapod_model</depend>
+  <depend>hexapod_safety</depend>
+  <exec_depend>hexapod_sim</exec_depend><exec_depend>launch</exec_depend><exec_depend>launch_ros</exec_depend>
+  <test_depend>rclpy</test_depend><test_depend>python3</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

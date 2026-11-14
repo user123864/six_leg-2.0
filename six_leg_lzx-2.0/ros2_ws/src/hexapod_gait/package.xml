@@ -7,8 +7,9 @@
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>eigen</depend>
-  <test_depend>hexapod_model</test_depend>
-  <test_depend>hexapod_safety</test_depend>
+  <depend>hexapod_model</depend>
+  <depend>hexapod_safety</depend>
+  <depend>nlohmann-json-dev</depend>
   <test_depend>hexapod_description</test_depend>
   <test_depend>python3</test_depend>
   <test_depend>xacro</test_depend>

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<library path="hexapod_mujoco_hardware">
+  <class name="hexapod_sim/MujocoSystemHardware"
+    type="hexapod_sim::MujocoSystemHardware"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>Headless fixed-step MuJoCo physics, 18 hybrid joint commands.</description>
+  </class>
+</library>

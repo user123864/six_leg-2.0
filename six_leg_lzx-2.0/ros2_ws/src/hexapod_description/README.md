@@ -1,5 +1,12 @@
 # hexapod_description
 
+The optional Xacro argument `hardware_plugin` defaults to
+`hexapod_hardware/HexapodSystemHardware`. The explicit
+`hexapod_sim/mujoco.launch.py` entry selects `hexapod_sim/MujocoSystemHardware`
+while retaining the same named joint/interface contract. The simulation plugin
+loads this package's installed `mujoco/hexapod_dynamic.xml` and meshes; see
+[hexapod_sim](../hexapod_sim/README.md).
+
 ROS 2 Humble description package for the six-legged robot.
 
 ## Contents

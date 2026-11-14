@@ -21,10 +21,16 @@
 
   <xacro:macro
     name="hexapod_ros2_control"
-    params="dry_run motor_config left_can_interface right_can_interface">
+    params="dry_run motor_config left_can_interface right_can_interface plugin publish_base_truth">
     <ros2_control name="HexapodSystem" type="system">
       <hardware>
-        <plugin>hexapod_hardware/HexapodSystemHardware</plugin>
+        <plugin>${plugin}</plugin>
+        <xacro:if value="${publish_base_truth}">
+          <param name="publish_base_truth">true</param>
+        </xacro:if>
+        <xacro:unless value="${publish_base_truth}">
+          <param name="publish_base_truth">false</param>
+        </xacro:unless>
         <!-- Xacro formats booleans as True/False; emit the lowercase strings
              expected by the hardware plugin and ros2_control parameters. -->
         <xacro:if value="${dry_run}">

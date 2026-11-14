@@ -73,7 +73,7 @@ be selected by the consumer while standing.
 ## Offline dynamic validation
 
 Enable `HEXAPOD_GAIT_BUILD_OFFLINE=ON` with hexapod_model and hexapod_safety
-available to CMake. Python needs NumPy, MuJoCo 3.3.x and xacro.
+available to CMake. Python needs NumPy, MuJoCo (validated with 3.11.0) and xacro.
 
 ```bash
 python ros2_ws/src/hexapod_gait/tools/validate_mujoco.py \
@@ -117,3 +117,17 @@ has its own reference, feedback error and load even when gains are shared.
 The nonuniform-gain regression uses different coxa/femur/tibia values to check
 parameter routing through the actual MuJoCo loop. Those test values are fixtures,
 with no claim of optimal or hardware-calibrated gains.
+
+## Shared model control / ROS simulation
+
+`HEXAPOD_GAIT_BUILD_MODEL_CONTROL` defaults ON in ROS and OFF standalone.
+The exported `hexapod_gait::joint_space_control` target provides `neutral_feet`,
+strict named `load_joint_gains`, and `JointSpaceControl::compute`. Offline and
+ROS adapters share the same seeded IK, damped Jacobian velocity, support-force
+and gravity feedforward, and per-joint gains. The caller must reject `!ik_ok`
+and invalid commands before publication. `periodic_support=false` preserves
+the offline single-leg lift weighting. The original offline line protocol and
+safety regression remain available with `HEXAPOD_GAIT_BUILD_OFFLINE=ON`.
+
+See [hexapod_gait_ros](../hexapod_gait_ros/README.md) for the MuJoCo-only
+ROS entry, input watchdogs and observed standing/walking/stopping results.
