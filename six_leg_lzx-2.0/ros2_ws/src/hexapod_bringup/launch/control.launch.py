@@ -1,5 +1,7 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, EmitEvent, LogInfo, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -60,30 +62,31 @@ def generate_launch_description():
         remappings=[("~/robot_description", "/robot_description")],
     )
 
-    joint_state_broadcaster_spawner = Node(
+    # One spawner reuses its service clients and initializes controllers in order.
+    controllers_spawner = Node(
         package="controller_manager",
         executable="spawner",
         arguments=[
             "joint_state_broadcaster",
-            "--controller-manager",
-            "/controller_manager",
-            "--controller-manager-timeout",
-            "60",
-        ],
-        output="screen",
-    )
-
-    motor_command_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=[
             "motor_command_controller",
             "--controller-manager",
             "/controller_manager",
             "--controller-manager-timeout",
             "60",
+            "--service-call-timeout",
+            "15",
         ],
         output="screen",
+    )
+
+    def controllers_finished(event, _context):
+        if event.returncode != 0:
+            return [LogInfo(msg="Controller initialization failed"),
+                    EmitEvent(event=Shutdown(reason="Controller initialization failed"))]
+        return [LogInfo(msg="HEXAPOD_CONTROLLERS_READY")]
+
+    controller_startup_handler = RegisterEventHandler(
+        OnProcessExit(target_action=controllers_spawner, on_exit=controllers_finished)
     )
 
     return LaunchDescription(
@@ -119,7 +122,7 @@ def generate_launch_description():
             ),
             robot_state_publisher,
             controller_manager,
-            joint_state_broadcaster_spawner,
-            motor_command_controller_spawner,
+            controller_startup_handler,
+            controllers_spawner,
         ]
     )

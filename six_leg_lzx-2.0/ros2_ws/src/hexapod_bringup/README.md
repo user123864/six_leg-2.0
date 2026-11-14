@@ -2,6 +2,11 @@
 
 Runtime orchestration for the ROS 2 Humble hexapod stack.
 
+The two controllers are initialized in order by one spawner: first the state
+broadcaster, then the motor command controller. Only a successful spawner exit
+emits `HEXAPOD_CONTROLLERS_READY`; a failed exit shuts down this launch. This
+avoids reporting startup success from the first joint-state message alone.
+
 The initial `control.launch.py` starts:
 
 1. `robot_state_publisher` with the canonical Xacro description;
@@ -24,7 +29,7 @@ manager without accessing physical CAN devices.
 source /opt/ros/humble/setup.bash
 cd /mnt/hgfs/six_leg_lzx-2.0/ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select hexapod_interfaces hexapod_controllers hexapod_hardware hexapod_description hexapod_bringup
+colcon build --packages-up-to hexapod_bringup
 colcon test --packages-select hexapod_controllers hexapod_hardware hexapod_bringup
 colcon test-result --verbose
 ```

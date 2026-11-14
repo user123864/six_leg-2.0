@@ -1,0 +1,33 @@
+FROM ros:humble-ros-base-jammy
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libyaml-cpp-dev python3-yaml \
+    ros-humble-controller-manager ros-humble-controller-interface \
+    ros-humble-hardware-interface ros-humble-pluginlib \
+    ros-humble-realtime-tools ros-humble-joint-state-broadcaster \
+    ros-humble-robot-state-publisher ros-humble-xacro ros-humble-ros2controlcli \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /ws
+# Build only the existing bringup chain; model/gait/estimation are separate work.
+COPY ros2_ws/src/hexapod_interfaces src/hexapod_interfaces
+COPY ros2_ws/src/hexapod_can src/hexapod_can
+COPY ros2_ws/src/hexapod_hardware src/hexapod_hardware
+COPY ros2_ws/src/hexapod_description src/hexapod_description
+COPY ros2_ws/src/hexapod_safety src/hexapod_safety
+COPY ros2_ws/src/hexapod_controllers src/hexapod_controllers
+COPY ros2_ws/src/hexapod_bringup src/hexapod_bringup
+ENV MAKEFLAGS=-j1
+RUN source /opt/ros/humble/setup.bash && \
+    colcon build --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release && \
+    colcon test --executor sequential --return-code-on-test-failure && \
+    colcon test-result --verbose
+
+COPY deploy/docker/dryrun_entrypoint.sh /opt/hexapod/dryrun_entrypoint.sh
+COPY deploy/docker/dryrun_smoke.sh /opt/hexapod/dryrun_smoke.sh
+COPY deploy/docker/check_dryrun.py /opt/hexapod/check_dryrun.py
+RUN chmod +x /opt/hexapod/*.sh
+ENV ROS_DOMAIN_ID=63 ROS_LOCALHOST_ONLY=1 ROS_LOG_DIR=/logs/ros
+ENTRYPOINT ["/opt/hexapod/dryrun_entrypoint.sh"]
+CMD ["ros2", "launch", "hexapod_bringup", "control.launch.py", "hardware_dry_run:=true"]

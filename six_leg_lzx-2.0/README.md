@@ -213,3 +213,11 @@ ros2 launch hexapod_bringup control.launch.py
 ## 7. 接下来优先处理什么
 
 保持当前 IMU 接口范围，安装未确定时不填入假定标定值。下一步建议先整理可观察、可回归的 MuJoCo 运行入口，并把仿真 IMU 接到现有数据接口；随后按“状态估计 → 基础 WBC → ROS 整体闭环 → 实物分级验证”推进，MPC 根据后续性能需求决定是否加入。
+
+软件平台、GUI、Docker 与后续 RL 的目录安排、协作接口及阶段验收见 [软件平台与部署实施方案](docs/software-platform-and-rl-integration-plan.md)。该文档为开发计划，其中拟新增模块尚未实现。
+
+首次连接 Jetson 时，先运行 [部署环境只读检查](scripts/deployment/README.md)，确认设备型号、系统、ROS 和 Docker；该检查入口不启动电机控制。
+
+Jetson Nano 的 ARM64 容器已通过 dry-run 验收。已配置的 Windows 电脑可运行 `.\platform.ps1` 打开操作界面。[部署验收](docs/01-jetson-dryrun-deployment.md) · [Windows 控制台用法](docs/02-windows-dryrun-console.md)
+
+从按钮追到 Jetson 和 ROS，或核对平台改动及修改后的验证步骤，见 [软件平台与 Jetson 部署导读](docs/03-platform-code-walkthrough.md)。

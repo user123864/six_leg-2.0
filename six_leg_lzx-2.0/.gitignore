@@ -1,0 +1,15 @@
+# Local deployment and training outputs
+logs/
+artifacts/
+**/checkpoints/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+**/.venv/
+**/.venv-*/
+**/__pycache__/
+*.pyc
+.workbuddy/
+.env
+.env.*
+!.env.example
