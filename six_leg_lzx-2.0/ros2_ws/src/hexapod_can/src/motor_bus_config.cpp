@@ -3,6 +3,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include <array>
+#include <algorithm>
 #include <cmath>
 #include <set>
 #include <stdexcept>
@@ -13,7 +14,6 @@ namespace {
 
 constexpr std::size_t kExpectedMotorCount = 18;
 constexpr std::uint16_t kMaxStandardCanId = 0x7FFU;
-constexpr std::uint16_t kFeedbackIdOffset = 0x05U;
 constexpr std::array<const char *, kExpectedMotorCount> kExpectedJoints{
   "lf_coxa_joint",
   "lf_femur_joint",
@@ -175,6 +175,51 @@ std::optional<MotorBusConfig> MotorBusConfig::load_yaml(
         require_node(node, "feedback_id", context), context + " feedback_id");
       motor.model_name = require_node(node, "model", context).as<std::string>();
       motor.limits = parse_limits(models, motor.model_name);
+      const auto operating = node["operating_limits"];
+      if (operating && !operating.IsNull()) {
+        const MotorOperatingLimits value{
+          require_node(operating, "position_min_rad", context).as<double>(),
+          require_node(operating, "position_max_rad", context).as<double>(),
+          require_node(operating, "kp_max", context).as<double>(),
+          require_node(operating, "kd_max", context).as<double>()};
+        if (!std::isfinite(value.position_min_rad) || !std::isfinite(value.position_max_rad) ||
+          value.position_min_rad >= value.position_max_rad ||
+          value.position_min_rad < -motor.limits.position_max ||
+          value.position_max_rad > motor.limits.position_max ||
+          !std::isfinite(value.kp_max) || value.kp_max < 0.0 || value.kp_max > 500.0 ||
+          !std::isfinite(value.kd_max) || value.kd_max < 0.0 || value.kd_max > 5.0)
+        {
+          throw std::runtime_error(context + " has invalid motor operating limits");
+        }
+        motor.operating_limits = value;
+      }
+      const auto status_encoding = node["feedback_status_encoding"];
+      if (status_encoding) {
+        const auto value = status_encoding.as<std::string>();
+        if (value != "auto" && value != "status_nibble") {
+          throw std::runtime_error(context + " has invalid feedback_status_encoding");
+        }
+        motor.status_nibble_only = value == "status_nibble";
+      }
+      const auto calibration = node["calibration"];
+      if (calibration && !calibration.IsNull()) {
+        const JointCalibration value{
+          require_node(calibration, "direction", context).as<int>(),
+          require_node(calibration, "motor_zero_rad", context).as<double>(),
+          require_node(calibration, "velocity_limit_rad_s", context).as<double>(),
+          require_node(calibration, "effort_limit_nm", context).as<double>()};
+        if ((value.direction != 1 && value.direction != -1) ||
+          !std::isfinite(value.motor_zero_rad) ||
+          std::abs(value.motor_zero_rad) > motor.limits.position_max ||
+          !std::isfinite(value.velocity_limit_rad_s) || value.velocity_limit_rad_s <= 0.0 ||
+          value.velocity_limit_rad_s > motor.limits.velocity_max ||
+          !std::isfinite(value.effort_limit_nm) || value.effort_limit_nm <= 0.0 ||
+          value.effort_limit_nm > motor.limits.torque_max)
+        {
+          throw std::runtime_error(context + " has invalid joint calibration");
+        }
+        motor.calibration = value;
+      }
 
       if (motor.index != index) {
         throw std::runtime_error(context + " index must match its sequence position");
@@ -189,8 +234,8 @@ std::optional<MotorBusConfig> MotorBusConfig::load_yaml(
       if (motor.joint_name.empty() || !joint_names.insert(motor.joint_name).second) {
         throw std::runtime_error(context + " has an empty or duplicate joint name");
       }
-      if (motor.feedback_id != motor.command_id + kFeedbackIdOffset) {
-        throw std::runtime_error(context + " feedback_id must equal command_id + 0x05");
+      if (motor.feedback_id == 0x7FF || motor.command_id == 0x7FF) {
+        throw std::runtime_error(context + " uses reserved parameter-service ID 0x7FF");
       }
       if (!command_ids.insert({motor.bus, motor.command_id}).second) {
         throw std::runtime_error(context + " has a duplicate command_id on its bus");
@@ -202,6 +247,12 @@ std::optional<MotorBusConfig> MotorBusConfig::load_yaml(
       config.motors_.push_back(std::move(motor));
     }
 
+    for (const auto & address : command_ids) {
+      if (feedback_ids.count(address) != 0) {
+        throw std::runtime_error("Command and feedback IDs must not overlap on the same bus");
+      }
+    }
+
     if (error != nullptr) {
       error->clear();
     }
@@ -210,6 +261,16 @@ std::optional<MotorBusConfig> MotorBusConfig::load_yaml(
     set_error(error, "Failed to load motor CAN configuration '" + path + "': " + exception.what());
     return std::nullopt;
   }
+}
+
+std::optional<std::pair<double, double>> MotorAddressConfig::joint_position_limits() const noexcept
+{
+  if (!calibration) {return std::nullopt;}
+  const auto lower = operating_limits ? operating_limits->position_min_rad : -limits.position_max;
+  const auto upper = operating_limits ? operating_limits->position_max_rad : limits.position_max;
+  const auto a = calibration->direction * (lower - calibration->motor_zero_rad);
+  const auto b = calibration->direction * (upper - calibration->motor_zero_rad);
+  return std::pair<double, double>{std::min(a, b), std::max(a, b)};
 }
 
 const BusEndpointConfig & MotorBusConfig::bus(CanBus bus) const noexcept

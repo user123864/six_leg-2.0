@@ -1,0 +1,5 @@
+motor_command_controller:
+  ros__parameters:
+    physical_interlock: true
+    physical_control_mode: bench
+    command_timeout_sec: 0.1

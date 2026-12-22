@@ -1,0 +1,15 @@
+ARG BASE_IMAGE=hexapod-platform:physical-20261124-migrated
+FROM ${BASE_IMAGE}
+COPY ros2_ws/src/hexapod_can /ws/src/hexapod_can
+COPY ros2_ws/src/hexapod_hardware /ws/src/hexapod_hardware
+COPY ros2_ws/src/hexapod_controllers /ws/src/hexapod_controllers
+COPY ros2_ws/src/hexapod_bringup /ws/src/hexapod_bringup
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    colcon build --executor sequential --packages-select hexapod_can hexapod_hardware hexapod_controllers hexapod_bringup \
+      --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON && \
+    colcon test --executor sequential --return-code-on-test-failure \
+      --packages-select hexapod_can hexapod_hardware hexapod_controllers hexapod_bringup && \
+    colcon test-result --verbose
+COPY deploy/docker/check_physical_gait.py /opt/hexapod/check_physical_gait.py
+COPY deploy/docker/check_bench.py /opt/hexapod/check_bench.py
+COPY deploy/docker/check_bench_controller.py /opt/hexapod/check_bench_controller.py

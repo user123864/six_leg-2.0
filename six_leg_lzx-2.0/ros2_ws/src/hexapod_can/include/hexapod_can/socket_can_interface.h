@@ -20,6 +20,8 @@ struct ReceiveResult
   ReceiveStatus status = ReceiveStatus::kError;
   CanFrame frame{};
   std::string error;
+  std::chrono::system_clock::time_point received_at{};
+  bool local_sender = false;
 };
 
 /** Return true only for an 11-bit CAN data frame with at most 8 data bytes. */

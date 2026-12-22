@@ -1,0 +1,21 @@
+ARG CONTROL_IMAGE=hexapod-platform:dryrun
+FROM ${CONTROL_IMAGE}
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libeigen3-dev nlohmann-json3-dev ros-humble-pinocchio iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY ros2_ws/src/hexapod_model src/hexapod_model
+COPY ros2_ws/src/hexapod_gait src/hexapod_gait
+COPY ros2_ws/src/hexapod_gait_ros src/hexapod_gait_ros
+
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    colcon build --executor sequential --packages-select hexapod_model hexapod_gait hexapod_gait_ros \
+        --cmake-args -DCMAKE_BUILD_TYPE=Release -DHEXAPOD_GAIT_BUILD_MODEL_CONTROL=ON && \
+    colcon test --executor sequential --return-code-on-test-failure \
+        --packages-select hexapod_model hexapod_gait hexapod_gait_ros && \
+    colcon test-result --verbose
+
+COPY deploy/docker/check_physical_startup.py /opt/hexapod/check_physical_startup.py
+COPY deploy/docker/check_physical_gait.py /opt/hexapod/check_physical_gait.py
+COPY deploy/docker/check_passive.py /opt/hexapod/check_passive.py

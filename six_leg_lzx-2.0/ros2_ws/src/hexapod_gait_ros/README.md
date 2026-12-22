@@ -1,8 +1,10 @@
 # hexapod_gait_ros
 
-MuJoCo 专用 C++ ROS 2 Humble 步态入口：
+默认 MuJoCo 步态入口：
 
 `/cmd_vel → TripodGait → JointSpaceControl → MotorCommandController → MuJoCo → /joint_states`
+
+`physical_gait.launch.py` 使用同一套 C++ 步态计算，实机输入为关节反馈、`/odometry/filtered` 和 `/hexapod/estop`。下文各项验证针对 MuJoCo 入口。实机配置与验收顺序见 [Humble 实机容器](../../../deploy/docker/physical.md)。
 
 2026-11-14 实测通过站立、0.008 m/s 慢走约 6 秒（实际前移 3.95 cm）、平滑停步，以及速度中断、两类反馈中断和不可达足端目标的故障验收。完整数据和命令见 [验收报告](../../../docs/gait-ros-validation-2026-11-14.md)。
 

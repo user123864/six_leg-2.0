@@ -1,0 +1,17 @@
+[Unit]
+Description=Hexapod independent DaMiao CAN FD adapters
+After=systemd-udev-settle.service
+ConditionPathExists=/etc/hexapod/can.json
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/python3 /usr/local/lib/hexapod/can_service.py --config /etc/hexapod/can.json --check
+ExecStart=/usr/bin/python3 /usr/local/lib/hexapod/can_service.py --config /etc/hexapod/can.json
+KillMode=mixed
+TimeoutStopSec=8
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

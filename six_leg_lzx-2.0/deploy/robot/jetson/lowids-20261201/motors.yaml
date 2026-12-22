@@ -1,0 +1,357 @@
+buses:
+  left:
+    expected_adapter_serial: 928898753B1974D209473278037977E5
+    interface: can1
+  right:
+    expected_adapter_serial: E56E4AD30697345AAA7D438427C50194
+    interface: can0
+motor_models:
+  DM4310:
+    position_max_rad: 12.5
+    torque_max_nm: 10.0
+    velocity_max_rad_s: 30.0
+motors:
+- bus: left
+  calibration: null
+  command_id: 1
+  feedback_id: 22
+  index: 0
+  joint: lf_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: left
+  calibration: null
+  command_id: 2
+  feedback_id: 23
+  index: 1
+  joint: lf_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: left
+  calibration: null
+  command_id: 3
+  feedback_id: 24
+  index: 2
+  joint: lf_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+- bus: left
+  calibration: null
+  command_id: 4
+  feedback_id: 38
+  index: 3
+  joint: lm_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: left
+  calibration: null
+  command_id: 5
+  feedback_id: 39
+  index: 4
+  joint: lm_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: left
+  calibration: null
+  command_id: 6
+  feedback_id: 40
+  index: 5
+  joint: lm_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+- bus: left
+  calibration: null
+  command_id: 7
+  feedback_id: 54
+  index: 6
+  joint: lr_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: left
+  calibration: null
+  command_id: 8
+  feedback_id: 55
+  index: 7
+  joint: lr_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: left
+  calibration: null
+  command_id: 9
+  feedback_id: 56
+  index: 8
+  joint: lr_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+- bus: right
+  calibration: null
+  command_id: 1
+  feedback_id: 22
+  index: 9
+  joint: rf_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: right
+  calibration: null
+  command_id: 2
+  feedback_id: 23
+  index: 10
+  joint: rf_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: right
+  calibration: null
+  command_id: 3
+  feedback_id: 24
+  index: 11
+  joint: rf_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+- bus: right
+  calibration: null
+  command_id: 4
+  feedback_id: 38
+  index: 12
+  joint: rm_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: right
+  calibration: null
+  command_id: 5
+  feedback_id: 39
+  index: 13
+  joint: rm_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: right
+  calibration: null
+  command_id: 6
+  feedback_id: 40
+  index: 14
+  joint: rm_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+- bus: right
+  calibration: null
+  command_id: 7
+  feedback_id: 54
+  index: 15
+  joint: rr_coxa_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.8726646259971648
+    position_min_rad: -0.8726646259971648
+- bus: right
+  calibration: null
+  command_id: 8
+  feedback_id: 55
+  index: 16
+  joint: rr_femur_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 0.17453292519943295
+    position_min_rad: -1.5707963267948966
+- bus: right
+  calibration: null
+  command_id: 9
+  feedback_id: 56
+  index: 17
+  joint: rr_tibia_joint
+  legacy_coordinates:
+    direction: 1
+    motor_zero_rad_for_urdf: null
+    position_frame: motor_firmware
+    urdf_alignment_confirmed: false
+  model: DM4310
+  operating_limits:
+    kd_max: 2.0
+    kp_max: 20.0
+    position_max_rad: 2.2689280275926285
+    position_min_rad: 0.0
+profile:
+  coordinate_alignment_confirmed: false
+  preferred_gains: gains.legacy-bounded.json
+  source: legacy_import
+  source_root: /home/robot/dual_side_control
+  id_migration:
+    date: '2026-12-01'
+    command_ids: 1..9 per bus
+    feedback_ids_retained: true
+    flash_save_acknowledged: true
+    power_cycle_verification: passed
+    report: logs/id-migration-resumed/result.json
+    power_cycle_report: logs/id-power-cycle-verification.json
+  firmware_watchdog:
+    timeout_ticks: 2000
+    tick_period_us: 50
+    nominal_timeout_ms: 100
+    power_cycle_verified: true
+    functional_probe_joints:
+    - lf_coxa_joint
+    - rf_tibia_joint
+    exact_trip_time_measured: false
+    report: logs/20261202_safety/watchdog-verification.json
+  operator_confirmed_position_limits:
+    date: '2026-12-05'
+    frame: motor_firmware
+    degrees:
+      coxa:
+      - -50.0
+      - 50.0
+      femur:
+      - -90.0
+      - 10.0
+      tibia:
+      - 0.0
+      - 130.0
+    forward_end: LR_RR
+schema_version: 1

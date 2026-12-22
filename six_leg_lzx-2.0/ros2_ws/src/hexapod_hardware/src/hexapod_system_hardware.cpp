@@ -8,10 +8,12 @@
 #include <array>
 #include <chrono>
 #include <cctype>
+#include <cmath>
 #include <limits>
 #include <memory>
 #include <set>
 #include <string>
+#include <thread>
 
 namespace hexapod_hardware {
 namespace {
@@ -20,6 +22,13 @@ constexpr const char * kLoggerName = "hexapod_system_hardware";
 constexpr const char * kHwIfKp = "kp";
 constexpr const char * kHwIfKd = "kd";
 constexpr std::size_t kMaxFeedbackFramesPerBusPerRead = 64;
+using Return = hardware_interface::return_type;
+
+hexapod_safety::TimeNs monotonic_now_ns()
+{
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(
+    std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 constexpr std::array<const char *, 18> kExpectedJoints{
   "lf_coxa_joint",
@@ -58,10 +67,9 @@ bool has_exact_interfaces(
   return actual_names == expected_names;
 }
 
-bool is_virtual_can_interface(const std::string & name)
+bool is_numbered_interface(const std::string & name, const std::string & prefix)
 {
-  constexpr const char * prefix = "vcan";
-  constexpr std::size_t prefix_size = 4;
+  const auto prefix_size = prefix.size();
   if (name.size() <= prefix_size || name.compare(0, prefix_size, prefix) != 0) {
     return false;
   }
@@ -72,6 +80,11 @@ bool is_virtual_can_interface(const std::string & name)
 }
 
 }  // namespace
+
+HexapodSystemHardware::~HexapodSystemHardware()
+{
+  (void)disable_physical_motors();
+}
 
 HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
   const hardware_interface::HardwareInfo & info)
@@ -90,6 +103,18 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
     return CallbackReturn::ERROR;
   }
   dry_run_ = dry_run->second == "true";
+  const auto selected_mode = info_.hardware_parameters.find("can_mode");
+  const auto mode = selected_mode == info_.hardware_parameters.end() ?
+    std::string{"virtual"} : selected_mode->second;
+  physical_ = mode == "physical";
+  raw_observe_ = mode == "raw_observe";
+  read_only_ = mode == "read_only" || raw_observe_;
+  if ((mode != "virtual" && !physical_ && !read_only_) ||
+    (dry_run_ && (physical_ || read_only_)))
+  {
+    RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Invalid combination of can_mode and dry_run");
+    return CallbackReturn::ERROR;
+  }
 
   if (info_.joints.size() != kJointCount) {
     RCLCPP_ERROR(
@@ -148,19 +173,20 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
     {
       RCLCPP_ERROR(
         rclcpp::get_logger(kLoggerName),
-        "Virtual CAN mode requires motor_config, left_can_interface and right_can_interface");
+        "CAN mode requires motor_config, left_can_interface and right_can_interface");
       return CallbackReturn::ERROR;
     }
 
     motor_config_path_ = motor_config->second;
     left_can_interface_ = left_interface->second;
     right_can_interface_ = right_interface->second;
-    if (!is_virtual_can_interface(left_can_interface_) ||
-      !is_virtual_can_interface(right_can_interface_))
+    const std::string interface_prefix = physical_ || read_only_ ? "can" : "vcan";
+    if (!is_numbered_interface(left_can_interface_, interface_prefix) ||
+      !is_numbered_interface(right_can_interface_, interface_prefix))
     {
       RCLCPP_ERROR(
         rclcpp::get_logger(kLoggerName),
-        "Non-dry-run mode is currently restricted to vcan interfaces; received '%s' and '%s'",
+        "Invalid CAN interfaces for the requested mode: '%s' and '%s'",
         left_can_interface_.c_str(),
         right_can_interface_.c_str());
       return CallbackReturn::ERROR;
@@ -168,7 +194,7 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
     if (left_can_interface_ == right_can_interface_) {
       RCLCPP_ERROR(
         rclcpp::get_logger(kLoggerName),
-        "Left and right virtual CAN interfaces must be different");
+        "Left and right CAN interfaces must be different");
       return CallbackReturn::ERROR;
     }
 
@@ -199,8 +225,43 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
           kExpectedJoints[index]);
         return CallbackReturn::ERROR;
       }
+      if (physical_ || (read_only_ && !raw_observe_)) {
+        if (!motor->calibration) {
+          RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Missing calibration for '%s'", motor->joint_name.c_str());
+          return CallbackReturn::ERROR;
+        }
+        const auto & c = *motor->calibration;
+        auto & limits = safety_config_.limits[index];
+        const auto position = *motor->joint_position_limits();
+        limits.position_min = std::max(limits.position_min, position.first);
+        limits.position_max = std::min(limits.position_max, position.second);
+        if (motor->operating_limits) {
+          limits.kp_max = std::min(limits.kp_max, motor->operating_limits->kp_max);
+          limits.kd_max = std::min(limits.kd_max, motor->operating_limits->kd_max);
+        }
+        limits.velocity_max = std::min(limits.velocity_max, c.velocity_limit_rad_s);
+        limits.effort_max = std::min(limits.effort_max, c.effort_limit_nm);
+        if (limits.position_min >= limits.position_max) {
+          RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Empty calibrated travel for '%s'", motor->joint_name.c_str());
+          return CallbackReturn::ERROR;
+        }
+      }
+    }
+    if ((physical_ || read_only_) &&
+      (config->bus(hexapod_can::CanBus::kLeft).interface_name != left_can_interface_ ||
+      config->bus(hexapod_can::CanBus::kRight).interface_name != right_can_interface_))
+    {
+      RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "CAN interfaces do not match the verified motor map");
+      return CallbackReturn::ERROR;
     }
     motor_manager_ = std::make_unique<hexapod_can::DualCanMotorManager>(*config);
+    if (physical_) {
+      // The actuator watchdog below uses CAN receive times. The physical
+      // controller separately guards fresh odometry and the e-stop input.
+      safety_config_.require_imu = false;
+      safety_config_.feedback_timeout_ns = 50000000;
+      safety_ = std::make_unique<hexapod_safety::SafetySupervisor>(safety_config_);
+    }
   }
 
   reset_state_to_nan();
@@ -212,8 +273,8 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
   } else {
     RCLCPP_INFO(
       rclcpp::get_logger(kLoggerName),
-      "Initialized 18-joint hardware interface for virtual CAN only (%s, %s)",
-      left_can_interface_.c_str(),
+      "Initialized 18-joint hardware interface in %s mode (%s, %s)",
+      mode.c_str(), left_can_interface_.c_str(),
       right_can_interface_.c_str());
   }
   return CallbackReturn::SUCCESS;
@@ -222,19 +283,25 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_init(
 HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_configure(
   const rclcpp_lifecycle::State & /*previous_state*/)
 {
+  if (physical_fault_) {return CallbackReturn::ERROR;}
   if (motor_manager_) {
     std::string error;
     if (!motor_manager_->open(left_can_interface_, right_can_interface_, &error)) {
       RCLCPP_ERROR(
         rclcpp::get_logger(kLoggerName),
-        "Failed to open virtual CAN interfaces: %s",
+        "Failed to open CAN interfaces: %s",
         error.c_str());
       return CallbackReturn::ERROR;
     }
   }
-  state_position_.fill(0.0);
-  state_velocity_.fill(0.0);
-  state_effort_.fill(0.0);
+  if (physical_ || read_only_) {
+    safety_inputs_ = {};
+    reset_state_to_nan();
+  } else {
+    state_position_.fill(0.0);
+    state_velocity_.fill(0.0);
+    state_effort_.fill(0.0);
+  }
   reset_commands_to_zero();
   return CallbackReturn::SUCCESS;
 }
@@ -242,17 +309,35 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_configure(
 HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_cleanup(
   const rclcpp_lifecycle::State & /*previous_state*/)
 {
+  const bool stopped = disable_physical_motors();
   if (motor_manager_) {
     motor_manager_->close();
   }
   reset_state_to_nan();
   reset_commands_to_zero();
-  return CallbackReturn::SUCCESS;
+  return stopped ? CallbackReturn::SUCCESS : CallbackReturn::ERROR;
 }
 
 HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_activate(
   const rclcpp_lifecycle::State & /*previous_state*/)
 {
+  if (physical_) {
+    if (physical_fault_ || !motor_manager_->is_open()) {return CallbackReturn::ERROR;}
+    reset_commands_to_zero();
+    reset_state_to_nan();
+    safety_inputs_ = {};
+    enable_requested_ns_ = ramp_started_ns_ = 0;
+    physical_active_ = true;
+    if (!disable_physical_motors()) {
+      physical_fault_ = true;
+      return CallbackReturn::ERROR;
+    }
+    // Explicit lifecycle activation permits feedback probes. Motion is enabled
+    // only once a fresh, safe command is paired with feedback for all joints.
+    physical_active_ = true;
+    return CallbackReturn::SUCCESS;
+  }
+  if (read_only_) {return CallbackReturn::SUCCESS;}
   command_position_ = state_position_;
   command_velocity_.fill(0.0);
   command_effort_.fill(0.0);
@@ -283,6 +368,11 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_activate(
 HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_deactivate(
   const rclcpp_lifecycle::State & /*previous_state*/)
 {
+  if (physical_ || read_only_) {
+    reset_commands_to_zero();
+    if (safety_) {(void)safety_->disarm(monotonic_now_ns());}
+    return disable_physical_motors() ? CallbackReturn::SUCCESS : CallbackReturn::ERROR;
+  }
   bool disabled = true;
   if (motor_manager_) {
     for (std::size_t index = 0; index < kJointCount; ++index) {
@@ -299,6 +389,21 @@ HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_deactivate(
   }
   reset_commands_to_zero();
   return disabled ? CallbackReturn::SUCCESS : CallbackReturn::ERROR;
+}
+
+HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_shutdown(
+  const rclcpp_lifecycle::State &)
+{
+  return disable_physical_motors() ? CallbackReturn::SUCCESS : CallbackReturn::ERROR;
+}
+
+HexapodSystemHardware::CallbackReturn HexapodSystemHardware::on_error(
+  const rclcpp_lifecycle::State & previous_state)
+{
+  if (!physical_) {return hardware_interface::SystemInterface::on_error(previous_state);}
+  physical_fault_ = true;
+  (void)disable_physical_motors();
+  return CallbackReturn::ERROR;
 }
 
 std::vector<hardware_interface::StateInterface>
@@ -345,11 +450,24 @@ hardware_interface::return_type HexapodSystemHardware::read(
     return hardware_interface::return_type::OK;
   }
   if (!motor_manager_ || !motor_manager_->is_open()) {
-    return hardware_interface::return_type::ERROR;
+    return physical_ ? physical_failure("CAN interfaces closed") : Return::ERROR;
   }
-  return receive_available_feedback(hexapod_can::CanBus::kLeft) &&
-         receive_available_feedback(hexapod_can::CanBus::kRight) ?
-         hardware_interface::return_type::OK : hardware_interface::return_type::ERROR;
+  if (!receive_available_feedback(hexapod_can::CanBus::kLeft) ||
+    !receive_available_feedback(hexapod_can::CanBus::kRight))
+  {
+    return physical_ ? physical_failure("CAN receive failed") : Return::ERROR;
+  }
+  if (physical_ || read_only_) {
+    const auto now = monotonic_now_ns();
+    const auto nan = std::numeric_limits<double>::quiet_NaN();
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      const auto & sample = safety_inputs_.joints[i];
+      if (!sample.available || now - sample.received_ns > safety_config_.feedback_timeout_ns) {
+        state_position_[i] = state_velocity_[i] = state_effort_[i] = nan;
+      }
+    }
+  }
+  return Return::OK;
 }
 
 hardware_interface::return_type HexapodSystemHardware::write(
@@ -364,6 +482,8 @@ hardware_interface::return_type HexapodSystemHardware::write(
     state_effort_ = command_effort_;
     return hardware_interface::return_type::OK;
   }
+  if (read_only_) {return Return::OK;}
+  if (physical_) {return write_physical();}
   if (!motor_manager_ || !motor_manager_->is_open()) {
     return hardware_interface::return_type::ERROR;
   }
@@ -388,10 +508,162 @@ hardware_interface::return_type HexapodSystemHardware::write(
   return hardware_interface::return_type::OK;
 }
 
+bool HexapodSystemHardware::disable_physical_motors()
+{
+  if (!physical_active_) {return true;}
+  physical_stopping_ = true;
+  const auto requested_at = monotonic_now_ns();
+  bool success = motor_manager_ && motor_manager_->is_open();
+  if (success) {
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      std::string error;
+      if (!motor_manager_->disable_motor(i, &error)) {
+        RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Disable transmit failed for %s: %s",
+          kExpectedJoints[i], error.c_str());
+        success = false;
+      }
+    }
+  }
+  bool confirmed = false;
+  if (success) {
+    const auto deadline = requested_at + 150000000;
+    while (monotonic_now_ns() < deadline) {
+      if (!receive_available_feedback(hexapod_can::CanBus::kLeft) ||
+        !receive_available_feedback(hexapod_can::CanBus::kRight)) {break;}
+      confirmed = true;
+      for (std::size_t i = 0; i < kJointCount; ++i) {
+        confirmed = confirmed && safety_inputs_.joints[i].received_ns > requested_at &&
+          firmware_states_[i] == motor_can::FirmwareState::Disabled;
+      }
+      if (confirmed) {break;}
+      std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+  }
+  if (!confirmed) {
+    RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Motor disable was not confirmed by fresh firmware feedback");
+  }
+  physical_stopping_ = false;
+  if (success && confirmed) {
+    physical_active_ = motors_enabled_ = false;
+  }
+  return success && confirmed;
+}
+
+Return HexapodSystemHardware::physical_failure(const char * reason)
+{
+  physical_fault_ = true;
+  RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Physical motor fault: %s", reason);
+  (void)disable_physical_motors();
+  return Return::ERROR;
+}
+
+Return HexapodSystemHardware::write_physical()
+{
+  if (physical_fault_) {return Return::ERROR;}
+  if (!physical_active_) {return Return::OK;}
+  if (!motor_manager_->is_open()) {return physical_failure("CAN interfaces closed");}
+
+  const auto now = monotonic_now_ns();
+  bool drive_requested = false;
+  bool feedback_ready = true;
+  auto & command = safety_inputs_.command;
+  for (std::size_t i = 0; i < kJointCount; ++i) {
+    command.value.joints[i] = {command_position_[i], command_velocity_[i], command_effort_[i],
+      command_kp_[i], command_kd_[i]};
+    drive_requested = drive_requested || command_kp_[i] != 0.0 || command_kd_[i] != 0.0 ||
+      command_effort_[i] != 0.0;
+    const auto & sample = safety_inputs_.joints[i];
+    feedback_ready = feedback_ready && sample.available &&
+      now - sample.received_ns <= safety_config_.feedback_timeout_ns;
+  }
+  // MotorCommandController writes zero gains and effort on a stop or timeout.
+  if ((motors_enabled_ || enable_requested_ns_ > 0) && !drive_requested) {
+    return physical_failure("Motor command stopped or expired");
+  }
+  if (!motors_enabled_ && enable_requested_ns_ == 0 && drive_requested && feedback_ready) {
+    command.available = true;
+    command.received_ns = now;
+    if (!safety_->arm(safety_inputs_, now)) {
+      return physical_failure(hexapod_safety::fault_name(safety_->evaluate(safety_inputs_, now).violation.fault));
+    }
+    enable_requested_ns_ = now;
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      if (!motor_manager_->enable_motor(i)) {return physical_failure("Motor enable transmit failed");}
+    }
+    return Return::OK;
+  }
+
+  if (enable_requested_ns_ > 0 && !motors_enabled_) {
+    bool confirmed = feedback_ready;
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      confirmed = confirmed && safety_inputs_.joints[i].received_ns > enable_requested_ns_ &&
+        firmware_states_[i] == motor_can::FirmwareState::Enabled;
+    }
+    if (confirmed) {
+      motors_enabled_ = true;
+      ramp_positions_ = state_position_;
+      ramp_started_ns_ = now;
+    } else if (now - enable_requested_ns_ > 150000000) {
+      return physical_failure("Motor enable confirmation timeout or ambiguous firmware state");
+    }
+  }
+
+  const double phase = ramp_started_ns_ > 0 ?
+    std::clamp((now - ramp_started_ns_) * 1e-9, 0.0, 1.0) : 0.0;
+  const double activation = phase * phase * (3.0 - 2.0 * phase);
+  if (motors_enabled_) {
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      auto & joint = command.value.joints[i];
+      joint.position = ramp_positions_[i] + activation * (joint.position - ramp_positions_[i]);
+      joint.velocity *= activation;
+      joint.effort *= activation;
+      joint.kp *= activation;
+      joint.kd *= activation;
+    }
+  }
+
+  if (motors_enabled_) {
+    for (std::size_t i = 0; i < kJointCount; ++i) {
+      if (firmware_states_[i] != motor_can::FirmwareState::Enabled) {
+        return physical_failure("Motor firmware no longer confirms enabled state");
+      }
+    }
+    // The controller watchdog clears the interfaces on expiry; this watchdog
+    // checks genuine CAN receive times, joint values and predicted torque.
+    command.available = true;
+    command.received_ns = now;
+    const auto checked = safety_->evaluate(safety_inputs_, now);
+    if (checked.disable_requested) {
+      return physical_failure(hexapod_safety::fault_name(checked.violation.fault));
+    }
+  }
+
+  for (std::size_t i = 0; i < kJointCount; ++i) {
+    const auto & c = *motor_manager_->config().motor(i)->calibration;
+    const auto & joint = command.value.joints[i];
+    hexapod_can::MotorCommand packet;
+    packet.position = static_cast<float>(c.motor_zero_rad);
+    if (motors_enabled_) {
+      packet.position = static_cast<float>(c.motor_zero_rad + c.direction * joint.position);
+      packet.velocity = static_cast<float>(c.direction * joint.velocity);
+      packet.torque = static_cast<float>(c.direction * joint.effort);
+      packet.kp = static_cast<float>(joint.kp);
+      packet.kd = static_cast<float>(joint.kd);
+    }
+    // Before the first enable these zero-gain frames solicit feedback from
+    // disabled DM motors after the previous sender has been stopped.
+    if (!motor_manager_->send_command(i, packet)) {
+      return physical_failure("Motor command transmit failed");
+    }
+  }
+  return Return::OK;
+}
+
 bool HexapodSystemHardware::receive_available_feedback(hexapod_can::CanBus bus)
 {
   for (std::size_t count = 0; count < kMaxFeedbackFramesPerBusPerRead; ++count) {
     const auto result = motor_manager_->receive_feedback(bus, std::chrono::milliseconds{0});
+    if ((physical_ || read_only_) && result.local_sender) {continue;}
     switch (result.status) {
       case hexapod_can::FeedbackStatus::kFeedback:
         if (result.motor_index >= kJointCount) {
@@ -400,9 +672,30 @@ bool HexapodSystemHardware::receive_available_feedback(hexapod_can::CanBus bus)
             "Decoded feedback motor index is outside the 18-joint range");
           return false;
         }
-        state_position_[result.motor_index] = result.feedback.position;
-        state_velocity_[result.motor_index] = result.feedback.velocity;
-        state_effort_[result.motor_index] = result.feedback.torque;
+        if (physical_ || read_only_) {
+          const auto i = result.motor_index;
+          const auto & config = *motor_manager_->config().motor(i);
+          const auto age = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::system_clock::now() - result.received_at).count();
+          if (age < 0 || age > safety_config_.feedback_timeout_ns) {continue;}
+          firmware_states_[i] = motor_can::firmware_state(
+            config.command_id, result.feedback.status_and_id, config.status_nibble_only);
+          if (physical_ && !physical_stopping_ && firmware_states_[i] == motor_can::FirmwareState::Fault) {
+            RCLCPP_ERROR(rclcpp::get_logger(kLoggerName), "Firmware fault from %s", kExpectedJoints[i]);
+            return false;
+          }
+          const int direction = raw_observe_ ? 1 : config.calibration->direction;
+          const double zero = raw_observe_ ? 0.0 : config.calibration->motor_zero_rad;
+          state_position_[i] = direction * (result.feedback.position - zero);
+          state_velocity_[i] = direction * result.feedback.velocity;
+          state_effort_[i] = direction * result.feedback.torque;
+          safety_inputs_.joints[i] = {state_position_[i], state_velocity_[i], state_effort_[i],
+            monotonic_now_ns() - age, true};
+        } else {
+          state_position_[result.motor_index] = result.feedback.position;
+          state_velocity_[result.motor_index] = result.feedback.velocity;
+          state_effort_[result.motor_index] = result.feedback.torque;
+        }
         break;
       case hexapod_can::FeedbackStatus::kTimeout:
         return true;
@@ -410,13 +703,13 @@ bool HexapodSystemHardware::receive_available_feedback(hexapod_can::CanBus bus)
       case hexapod_can::FeedbackStatus::kDecodeError:
         RCLCPP_WARN(
           rclcpp::get_logger(kLoggerName),
-          "Ignored virtual CAN feedback frame: %s",
+          "Ignored CAN feedback frame: %s",
           result.error.c_str());
         break;
       case hexapod_can::FeedbackStatus::kTransportError:
         RCLCPP_ERROR(
           rclcpp::get_logger(kLoggerName),
-          "Virtual CAN receive failed: %s",
+          "CAN receive failed: %s",
           result.error.c_str());
         return false;
     }

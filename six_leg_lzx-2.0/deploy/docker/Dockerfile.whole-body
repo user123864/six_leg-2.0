@@ -1,0 +1,17 @@
+FROM hexapod-platform:single-leg-20261206-range100
+COPY ros2_ws/src/hexapod_description/urdf /opt/hexapod/model-source/urdf
+COPY ros2_ws/src/hexapod_gait/include /opt/hexapod/gait-source/include
+COPY ros2_ws/src/hexapod_gait/src/tripod_gait.cpp /opt/hexapod/gait-source/tripod_gait.cpp
+COPY tools/desktop/whole_body_ik.cpp /opt/hexapod/whole_body_ik.cpp
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -c "import xacro;open('/opt/hexapod/models/hexapod.urdf','w').write(xacro.process_file('/opt/hexapod/model-source/urdf/hexapod.urdf.xacro',mappings={'hardware_motor_config':'unused.yaml'}).toxml())" && \
+    g++ -std=c++17 -O2 -I/usr/include/eigen3 -I/opt/hexapod/gait-source/include -I/ws/install/hexapod_model/include \
+      /opt/hexapod/whole_body_ik.cpp /opt/hexapod/gait-source/tripod_gait.cpp -L/ws/install/hexapod_model/lib -lhexapod_model \
+      -Wl,-rpath,/ws/install/hexapod_model/lib -o /opt/hexapod/whole_body_ik
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/motor_motion.py tools/desktop/leg_motion.py tools/desktop/whole_body_motion.py /opt/hexapod/tools/desktop/
+COPY ros2_ws/src/hexapod_gait/test/test_tripod_gait.cpp /opt/hexapod/gait-source/test_tripod_gait.cpp
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_single_*.py' && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_*body*.py' && \
+    g++ -std=c++17 -O2 -I/usr/include/eigen3 -I/opt/hexapod/gait-source/include /opt/hexapod/gait-source/test_tripod_gait.cpp /opt/hexapod/gait-source/tripod_gait.cpp -o /opt/hexapod/test_gait && /opt/hexapod/test_gait

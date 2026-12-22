@@ -3,6 +3,8 @@ ros2_ws/install
 ros2_ws/log
 logs
 artifacts
+output
+tmp
 learning
 .workbuddy
 .git

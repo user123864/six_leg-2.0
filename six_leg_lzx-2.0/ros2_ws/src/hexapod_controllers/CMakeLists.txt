@@ -10,10 +10,12 @@ find_package(controller_interface REQUIRED)
 find_package(hardware_interface REQUIRED)
 find_package(hexapod_interfaces REQUIRED)
 find_package(hexapod_safety REQUIRED)
+find_package(nav_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(realtime_tools REQUIRED)
+find_package(std_msgs REQUIRED)
 
 add_library(motor_command_controller SHARED
   src/motor_command_controller.cpp
@@ -29,10 +31,12 @@ ament_target_dependencies(motor_command_controller PUBLIC
   controller_interface
   hardware_interface
   hexapod_interfaces
+  nav_msgs
   pluginlib
   rclcpp
   rclcpp_lifecycle
   realtime_tools
+  std_msgs
 )
 
 pluginlib_export_plugin_description_file(
@@ -71,6 +75,7 @@ endif()
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(
   hexapod_safety
+  nav_msgs
   controller_interface
   hardware_interface
   hexapod_interfaces
@@ -78,6 +83,7 @@ ament_export_dependencies(
   rclcpp
   rclcpp_lifecycle
   realtime_tools
+  std_msgs
 )
 ament_export_include_directories(include)
 ament_export_libraries(motor_command_controller)

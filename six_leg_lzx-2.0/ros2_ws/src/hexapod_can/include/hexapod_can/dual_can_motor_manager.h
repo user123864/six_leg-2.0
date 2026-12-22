@@ -41,6 +41,8 @@ struct JointFeedbackResult
   std::size_t motor_index = 0;
   motor_can::MotorFeedback feedback{};
   std::string error;
+  std::chrono::system_clock::time_point received_at{};
+  bool local_sender = false;
 };
 
 /**

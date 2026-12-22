@@ -26,7 +26,16 @@ struct MotorFeedback
   float position = 0.0F;  // rad
   float velocity = 0.0F;  // rad/s
   float torque = 0.0F;    // N*m
+  std::uint8_t status_and_id = 0;  // raw ID/status byte; ID bits may overlap status
 };
+
+enum class FirmwareState { Disabled, Enabled, Fault, Ambiguous };
+
+// Official J4310 V1.1 manual V1.3 p12 specifies ID(low 8 bits) | (ERR << 4).
+// Auto decoding also accepts the low-ID-nibble variant, and reports ambiguity
+// when documented disabled, enabled, or fault states cannot be distinguished.
+FirmwareState firmware_state(std::uint16_t command_id, std::uint8_t status_and_id,
+  bool status_nibble_only = false) noexcept;
 
 /** DaMiao MIT-mode lifecycle command byte placed at the end of an FF frame. */
 enum class MotorLifecycleCommand : std::uint8_t

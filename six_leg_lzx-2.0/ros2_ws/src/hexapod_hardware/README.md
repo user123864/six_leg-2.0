@@ -2,11 +2,11 @@
 
 `hexapod_hardware` 是六足机器人面向 ROS 2 Humble `ros2_control` 的硬件插件。
 
-## 当前阶段：dry-run 与虚拟 CAN
+## 后端
 
-默认参数 `dry_run=true` 不会打开 CAN 接口、使能电机或发送控制帧。插件也支持
-`dry_run=false` 的虚拟 CAN 集成模式，但代码强制左右接口名称必须匹配 `vcanN`；
-`can0`、`can1` 等真实接口会在初始化阶段被拒绝。
+`dry_run=true` 提供命令回显。`dry_run=false` 时，默认 `can_mode=virtual`
+只接受 `vcanN`。显式 `can_mode=read_only` 被动读取实机反馈，
+`can_mode=physical` 允许通过生命周期显式激活实机后端。
 
 硬件契约为：
 
@@ -26,7 +26,10 @@ dry-run 的 `write()` 会把 position、velocity 和 effort 命令回显到对�
 - `on_deactivate()` 向18个电机发送失能帧；
 - `on_cleanup()` 关闭 vcan 接口。
 
-真实 SocketCAN 接口、反馈超时和实体电机使能仍未开放。
+实机模式需要完整的 18 关节标定文件。被动模式的激活、更新和退出均无 CAN
+发送。实机模式使用每个电机的 CAN 接收时间检查反馈，结合速度、位置、力矩和
+预测力矩检查决定输出，在故障时发送失能帧。容器中的激活和宿主接口交接见
+[Humble 实机容器](../../../deploy/docker/physical.md)。
 
 ## 构建与测试
 

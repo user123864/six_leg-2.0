@@ -1,0 +1,14 @@
+ARG DIRECTION_BASE_IMAGE=hexapod-platform:runtime-flat-20261213
+FROM ${DIRECTION_BASE_IMAGE}
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+STOPSIGNAL SIGINT
+COPY tools/desktop/whole_body_ik.cpp /opt/hexapod/whole_body_ik.cpp
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    g++ -std=c++17 -O2 -I/usr/include/eigen3 -I/opt/hexapod/gait-source/include -I/ws/install/hexapod_model/include \
+      /opt/hexapod/whole_body_ik.cpp /opt/hexapod/gait-source/tripod_gait.cpp -L/ws/install/hexapod_model/lib -lhexapod_model \
+      -Wl,-rpath,/ws/install/hexapod_model/lib -o /opt/hexapod/whole_body_ik
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/whole_body_motion.py /opt/hexapod/tools/desktop/
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_single_*.py' && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_*body*.py'

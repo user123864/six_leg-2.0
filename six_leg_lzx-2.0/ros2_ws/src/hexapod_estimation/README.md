@@ -53,9 +53,11 @@ hexapod_estimation::ImuMount mount;  // physical pose awaits calibration
 // Fill mount.sensor_to_base and mount.position_in_base after calibration.
 ```
 
-This deliverable provides the data interface. The serial/CAN/USB driver and ROS
-subscription remain part of subsequent device integration. State fusion and
-robot velocity/position estimation remain subsequent work.
+This package provides the data interface. The H30 serial SDK sources and ROS
+adapter are now organized in ../third_party and ../hexapod_estimation_ros. See
+../hexapod_estimation_ros/README.md for configuration and bringup. Physical
+stream validation and mounting calibration are pending; state fusion and robot
+velocity/position estimation remain subsequent work.
 
 ## Build
 
