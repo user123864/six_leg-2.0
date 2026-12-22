@@ -51,7 +51,7 @@ int main(int argc, char ** argv)
     failures += check(
       left_command->bus == hexapod_can::CanBus::kLeft,
       "motor index 0 must route to left bus");
-    failures += check(left_command->frame.id == 0x11, "left command ID mismatch");
+    failures += check(left_command->frame.id == 0x01, "left command ID mismatch");
     failures += check(
       left_command->frame.data == std::array<std::uint8_t, 8>{
         0x7F, 0xFF, 0x7F, 0xF3, 0x33, 0x33, 0x37, 0xFF},
@@ -64,7 +64,7 @@ int main(int argc, char ** argv)
     failures += check(
       right_command->bus == hexapod_can::CanBus::kRight,
       "motor index 9 must route to right bus");
-    failures += check(right_command->frame.id == 0x11, "right command ID mismatch");
+    failures += check(right_command->frame.id == 0x01, "right command ID mismatch");
   }
 
   failures += check(
@@ -100,8 +100,8 @@ int main(int argc, char ** argv)
     failures += check(
       disable->bus == hexapod_can::CanBus::kRight,
       "index 9 disable must route to right bus");
-    failures += check(enable->frame.id == 0x11, "enable command ID mismatch");
-    failures += check(disable->frame.id == 0x11, "disable command ID mismatch");
+    failures += check(enable->frame.id == 0x01, "enable command ID mismatch");
+    failures += check(disable->frame.id == 0x01, "disable command ID mismatch");
     failures += check(enable->frame.data[7] == 0xFC, "enable command byte mismatch");
     failures += check(disable->frame.data[7] == 0xFD, "disable command byte mismatch");
     failures += check(set_zero->frame.data[7] == 0xFE, "set-zero command byte mismatch");

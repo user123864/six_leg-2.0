@@ -13,9 +13,9 @@ double wrap_phase(double phase)
   return phase - std::floor(phase);
 }
 
-double leg_phase(double phase, std::size_t leg)
+double leg_phase(double phase, std::size_t leg, const Config & config)
 {
-  return wrap_phase(phase + (leg % 2 == 0 ? 0.0 : 0.5));
+  return wrap_phase(phase + config.phase_offsets[leg]);
 }
 
 // Inverse planar rigid-body motion, so stance feet stay fixed in world when
@@ -106,6 +106,11 @@ TripodGait::TripodGait(FootPositions neutral_feet, Config config)
       throw std::invalid_argument("Neutral feet must be finite base-frame positions");
     }
   }
+  for (const double phase : config_.phase_offsets) {
+    if (!std::isfinite(phase) || phase < 0. || phase >= 1.) {
+      throw std::invalid_argument("Invalid leg phase offset");
+    }
+  }
   reset();
 }
 
@@ -157,7 +162,7 @@ FootPositions TripodGait::positions(double phase, const FilterVector & filtered)
   const double activation = std::clamp(filtered[3], 0.0, 1.0);
   const double stance_time = config_.duty_factor / config_.frequency_hz;
   for (std::size_t leg = 0; leg < kLegCount; ++leg) {
-    const double local_phase = leg_phase(phase, leg);
+    const double local_phase = leg_phase(phase, leg, config_);
     Eigen::Vector3d periodic;
     if (local_phase < config_.duty_factor) {
       periodic = stance_position(
@@ -218,7 +223,7 @@ Sample TripodGait::update(double dt, const VelocityCommand & command)
     if (!foot.position.allFinite() || !foot.velocity.allFinite()) {
       throw std::invalid_argument("Gait reference overflow");
     }
-    foot.phase = leg_phase(next_phase, leg);
+    foot.phase = leg_phase(next_phase, leg, config_);
     foot.contact = foot.phase < config_.duty_factor;
   }
   filter_ = next_filter;

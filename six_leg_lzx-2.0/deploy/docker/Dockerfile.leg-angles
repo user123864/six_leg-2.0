@@ -1,0 +1,11 @@
+FROM hexapod-platform:whole-body-20261213-speed05
+COPY tools/desktop/single_leg_ik.cpp /opt/hexapod/single_leg_ik.cpp
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    g++ -std=c++17 -O2 -I/usr/include/eigen3 -I/ws/install/hexapod_model/include \
+      /opt/hexapod/single_leg_ik.cpp -L/ws/install/hexapod_model/lib -lhexapod_model \
+      -Wl,-rpath,/ws/install/hexapod_model/lib -o /opt/hexapod/single_leg_ik
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/leg_motion.py /opt/hexapod/tools/desktop/
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_single_*.py' && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_*body*.py'

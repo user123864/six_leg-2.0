@@ -1,0 +1,11 @@
+ARG BASE_IMAGE=hexapod-platform:single-motor-20261205-speed05
+FROM ${BASE_IMAGE}
+COPY tools/desktop/single_leg_ik.cpp /opt/hexapod/single_leg_ik.cpp
+COPY ros2_ws/src/hexapod_description/urdf /opt/hexapod/model-source/urdf
+RUN mkdir -p /opt/hexapod/models && source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -c "import xacro;open('/opt/hexapod/models/hexapod.urdf','w').write(xacro.process_file('/opt/hexapod/model-source/urdf/hexapod.urdf.xacro',mappings={'hardware_motor_config':'unused.yaml'}).toxml())" && \
+    g++ -std=c++17 -O2 -I/usr/include/eigen3 -I/ws/install/hexapod_model/include /opt/hexapod/single_leg_ik.cpp -L/ws/install/hexapod_model/lib -lhexapod_model -Wl,-rpath,/ws/install/hexapod_model/lib -o /opt/hexapod/single_leg_ik
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/motor_motion.py tools/desktop/leg_motion.py /opt/hexapod/tools/desktop/
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_single_*.py'

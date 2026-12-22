@@ -1,0 +1,23 @@
+# WHEELTEC H30 IMU -> stable /dev/wheeltec_IMU alias on Jetson Nano (Ubuntu).
+# Based on the vendor's wheeltec_udev.sh (2.ROS_SDK/串口/ROS1 SDK/yesense_imu/).
+#
+# VID/PID matching only, NO ATTRS{serial} condition: the vendor's "0003"
+# Serial String recipe needs CH34xSerCfg.exe to write the chip. On the
+# driverless CDC-ACM CH9102F that tool reads the (empty, all-FF) config area
+# and rejects writing with "请输入正确的配置参数", so this integration does
+# not depend on changing the chip at all.
+#
+# If several identical 1a86:55d4 devices are plugged in at once (for example a
+# second WHEELTEC USB-UART device), VID/PID alone cannot tell them apart.
+# Then find the real value and add it back to the ONE line you need:
+#   udevadm info -a -n /dev/ttyACM0 | grep -i serial
+#   ATTRS{serial}=="<real value>",
+
+# Older boards with the CP2102 USB-UART bridge.
+KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0666", GROUP:="dialout", SYMLINK+="wheeltec_IMU", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# CH9102 with the CH343 driver installed (ttyCH343USB*).
+KERNEL=="ttyCH343USB*", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", MODE:="0666", GROUP:="dialout", SYMLINK+="wheeltec_IMU", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+# CH9102 in driverless CDC-ACM mode (ttyACM*), common on JetPack/Ubuntu.
+KERNEL=="ttyACM*", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", MODE:="0666", GROUP:="dialout", SYMLINK+="wheeltec_IMU", ENV{ID_MM_DEVICE_IGNORE}="1"

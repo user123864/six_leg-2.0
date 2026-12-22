@@ -4,12 +4,15 @@
 #include <controller_interface/controller_interface.hpp>
 #include <hexapod_interfaces/msg/motor_command_array.hpp>
 #include <hexapod_safety/safety_supervisor.hpp>
+#include <nav_msgs/msg/odometry.hpp>
 #include <rclcpp/qos.hpp>
 #include <rclcpp/subscription.hpp>
 #include <rclcpp_lifecycle/state.hpp>
 #include <realtime_tools/realtime_buffer.hpp>
+#include <std_msgs/msg/bool.hpp>
 
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -69,6 +72,13 @@ private:
 
   double command_timeout_sec_ = 0.1;
   std::int64_t command_timeout_nanoseconds_ = 100000000;
+  bool physical_interlock_ = false;
+  bool bench_mode_ = false;
+  std::atomic<bool> estop_latched_{false};
+  std::atomic<std::int64_t> last_estop_ok_ns_{0};
+  std::atomic<std::int64_t> last_odometry_ok_ns_{0};
+  rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odometry_subscription_;
+  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr estop_subscription_;
   std::array<std::array<std::size_t, kCommandInterfaceCount>, kJointCount>
     interface_indices_{};
   rclcpp::Subscription<hexapod_interfaces::msg::MotorCommandArray>::SharedPtr

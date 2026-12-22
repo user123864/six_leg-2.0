@@ -1,0 +1,14 @@
+ARG BASE_IMAGE=hexapod-platform:physical-20261124-verified
+FROM ${BASE_IMAGE}
+
+# Incremental update for an already built ARM64 runtime. No target-specific
+# legacy configuration is copied into the image.
+COPY ros2_ws/src/hexapod_can /ws/src/hexapod_can
+COPY ros2_ws/src/hexapod_hardware /ws/src/hexapod_hardware
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    colcon build --executor sequential --packages-select hexapod_can hexapod_hardware \
+        --cmake-args -DCMAKE_BUILD_TYPE=Release && \
+    colcon test --executor sequential --return-code-on-test-failure \
+        --packages-select hexapod_can hexapod_hardware && colcon test-result --verbose
+COPY scripts/deployment/import_legacy_config.py /opt/hexapod/import_legacy_config.py
+COPY deploy/docker/check_physical_gait.py /opt/hexapod/check_physical_gait.py

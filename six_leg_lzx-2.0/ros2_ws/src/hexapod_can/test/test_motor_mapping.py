@@ -79,8 +79,8 @@ def validate(config_path):
             f"{motor.get('joint')}: invalid 11-bit feedback_id",
         )
         require(
-            feedback_id == command_id + 0x05,
-            f"{motor.get('joint')}: feedback_id must equal command_id + 0x05",
+            command_id != 0x7FF and feedback_id != 0x7FF,
+            f"{motor.get('joint')}: parameter-service ID 0x7FF is reserved",
         )
 
     for bus_name in ("left", "right"):
@@ -90,6 +90,7 @@ def validate(config_path):
         require(len(command_ids) == 9, f"{bus_name}: exactly 9 motors are required")
         require(len(set(command_ids)) == 9, f"{bus_name}: duplicate command_id")
         require(len(set(feedback_ids)) == 9, f"{bus_name}: duplicate feedback_id")
+        require(not set(command_ids) & set(feedback_ids), f"{bus_name}: command and feedback IDs overlap")
 
 
 def main():

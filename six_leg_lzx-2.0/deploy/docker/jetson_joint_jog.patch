@@ -1,0 +1,10 @@
+--- hexapod_controller.py
++++ hexapod_controller.py
+@@ -473,3 +473,7 @@
+     def _process_command(self, cmd: dict) -> dict:
+         """处理命令"""
++        if cmd.get("type") == "docker_joint_jog":
++            from jetson_joint import jog_joint
++
++            return jog_joint(self.controller, cmd)
+         cmd_type = cmd.get("type")

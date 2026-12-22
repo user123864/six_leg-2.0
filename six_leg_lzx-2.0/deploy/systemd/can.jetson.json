@@ -1,0 +1,8 @@
+{
+  "firmware": "damiao_slcan",
+  "speed_selector": "8",
+  "buses": {
+    "left": {"interface": "can1", "serial": "928898753B1974D209473278037977E5"},
+    "right": {"interface": "can0", "serial": "E56E4AD30697345AAA7D438427C50194"}
+  }
+}

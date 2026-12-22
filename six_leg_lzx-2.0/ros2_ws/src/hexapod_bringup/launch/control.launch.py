@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, EmitEvent, LogInfo, RegisterEventHandler
+from launch.actions import DeclareLaunchArgument, EmitEvent, LogInfo, OpaqueFunction, RegisterEventHandler
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
@@ -11,6 +11,7 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     use_sim_time = LaunchConfiguration("use_sim_time")
     hardware_dry_run = LaunchConfiguration("hardware_dry_run")
+    hardware_can_mode = LaunchConfiguration("hardware_can_mode")
     hardware_plugin = LaunchConfiguration("hardware_plugin")
     publish_base_truth = LaunchConfiguration("publish_base_truth")
     hardware_motor_config = LaunchConfiguration("hardware_motor_config")
@@ -32,6 +33,8 @@ def generate_launch_description():
                 description_file,
                 " hardware_dry_run:=",
                 hardware_dry_run,
+                " hardware_can_mode:=",
+                hardware_can_mode,
                 " hardware_plugin:=",
                 hardware_plugin,
                 " publish_base_truth:=",
@@ -57,43 +60,52 @@ def generate_launch_description():
         ],
     )
 
-    controller_manager = Node(
-        package="controller_manager",
-        executable="ros2_control_node",
-        output="screen",
-        parameters=[
+    def launch_control(context):
+        mode = hardware_can_mode.perform(context)
+        parameters = [
             controllers_file,
             {"use_sim_time": ParameterValue(use_sim_time, value_type=bool)},
-        ],
-        remappings=[("~/robot_description", "/robot_description")],
-    )
+        ]
+        controllers = ["joint_state_broadcaster"]
+        if mode == "virtual":
+            controllers.append("motor_command_controller")
+        if mode in ("physical", "read_only", "raw_observe"):
+            parameters.append({"update_rate": 200})
+        remappings = [("~/robot_description", "/robot_description")]
+        if mode == "raw_observe":
+            remappings.append(("/joint_states", "/hexapod/motor_states"))
+        if mode == "physical":
+            control_mode = LaunchConfiguration("physical_control_mode").perform(context)
+            parameters.append({
+                "hardware_components_initial_state.inactive": ["HexapodSystem"],
+                "motor_command_controller.params_file": PathJoinSubstitution([
+                    FindPackageShare("hexapod_bringup"), "config",
+                    "bench_controller.yaml" if control_mode == "bench" else "physical_controller.yaml"
+                ]),
+            })
+        controller_manager = Node(
+            package="controller_manager", executable="ros2_control_node",
+            output="screen", parameters=parameters,
+            remappings=remappings,
+        )
+        # One spawner initializes the requested startup controllers in order.
+        controllers_spawner = Node(
+            package="controller_manager", executable="spawner", output="screen",
+            arguments=[*controllers, "--controller-manager", "/controller_manager",
+                       "--controller-manager-timeout", "60", "--service-call-timeout", "15"],
+        )
 
-    # One spawner reuses its service clients and initializes controllers in order.
-    controllers_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=[
-            "joint_state_broadcaster",
-            "motor_command_controller",
-            "--controller-manager",
-            "/controller_manager",
-            "--controller-manager-timeout",
-            "60",
-            "--service-call-timeout",
-            "15",
-        ],
-        output="screen",
-    )
+        def controllers_finished(event, _context):
+            if event.returncode != 0:
+                return [LogInfo(msg="Controller initialization failed"),
+                        EmitEvent(event=Shutdown(reason="Controller initialization failed"))]
+            marker = "HEXAPOD_CONTROLLERS_READY" if mode == "virtual" else "HEXAPOD_FEEDBACK_READY"
+            return [LogInfo(msg=marker)]
 
-    def controllers_finished(event, _context):
-        if event.returncode != 0:
-            return [LogInfo(msg="Controller initialization failed"),
-                    EmitEvent(event=Shutdown(reason="Controller initialization failed"))]
-        return [LogInfo(msg="HEXAPOD_CONTROLLERS_READY")]
-
-    controller_startup_handler = RegisterEventHandler(
-        OnProcessExit(target_action=controllers_spawner, on_exit=controllers_finished)
-    )
+        controller_startup_handler = RegisterEventHandler(
+            OnProcessExit(target_action=controllers_spawner, on_exit=controllers_finished)
+        )
+        return [controller_manager, controller_startup_handler, controllers_spawner]
 
     return LaunchDescription(
         [
@@ -115,8 +127,17 @@ def generate_launch_description():
                 "hardware_dry_run",
                 default_value="true",
                 description=(
-                    "Use direct state loopback. False is currently restricted to vcan."
+                    "Use direct state loopback. Set false to select a CAN backend."
                 ),
+            ),
+            DeclareLaunchArgument(
+                "hardware_can_mode", default_value="virtual",
+                choices=["virtual", "read_only", "raw_observe", "physical"],
+                description="Virtual CAN, passive physical CAN, or explicitly activated physical CAN.",
+            ),
+            DeclareLaunchArgument(
+                "physical_control_mode", default_value="locomotion", choices=["locomotion", "bench"],
+                description="Bench control retains e-stop checks and uses bounded joint trajectories without odometry.",
             ),
             DeclareLaunchArgument(
                 "hardware_motor_config",
@@ -128,16 +149,14 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "hardware_left_can_interface",
                 default_value="vcan0",
-                description="Left virtual CAN interface; physical CAN is blocked.",
+                description="Left CAN interface; selected mode determines allowed names.",
             ),
             DeclareLaunchArgument(
                 "hardware_right_can_interface",
                 default_value="vcan1",
-                description="Right virtual CAN interface; physical CAN is blocked.",
+                description="Right CAN interface; selected mode determines allowed names.",
             ),
             robot_state_publisher,
-            controller_manager,
-            controller_startup_handler,
-            controllers_spawner,
+            OpaqueFunction(function=launch_control),
         ]
     )

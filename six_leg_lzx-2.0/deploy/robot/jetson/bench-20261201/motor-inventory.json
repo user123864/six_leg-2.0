@@ -1,0 +1,315 @@
+{
+  "source_report_sha256": "1d45c0de5ea03d6e763c0b997992d5289012de697a54c88c9e0873617770999b",
+  "parameter_reads_complete": true,
+  "state_queries_complete": true,
+  "versions_ascii": {
+    "5017_04": 16,
+    "7038_02": 2
+  },
+  "firmware_states": {
+    "disabled": 18
+  },
+  "timeout_raw_values": [
+    2000
+  ],
+  "repeat_parameter_values_match": true,
+  "hardware_version_confirmed": false,
+  "mechanical_calibration_confirmed": false,
+  "motor_commands_sent": 18,
+  "parameter_writes": 18,
+  "motors": [
+    {
+      "joint": "lf_coxa_joint",
+      "bus": "left",
+      "command_id": 1,
+      "feedback_id": 22,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 17
+    },
+    {
+      "joint": "lf_femur_joint",
+      "bus": "left",
+      "command_id": 2,
+      "feedback_id": 23,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 18
+    },
+    {
+      "joint": "lf_tibia_joint",
+      "bus": "left",
+      "command_id": 3,
+      "feedback_id": 24,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 19
+    },
+    {
+      "joint": "lm_coxa_joint",
+      "bus": "left",
+      "command_id": 4,
+      "feedback_id": 38,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 33
+    },
+    {
+      "joint": "lm_femur_joint",
+      "bus": "left",
+      "command_id": 5,
+      "feedback_id": 39,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 34
+    },
+    {
+      "joint": "lm_tibia_joint",
+      "bus": "left",
+      "command_id": 6,
+      "feedback_id": 40,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 35
+    },
+    {
+      "joint": "lr_coxa_joint",
+      "bus": "left",
+      "command_id": 7,
+      "feedback_id": 54,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 49
+    },
+    {
+      "joint": "lr_femur_joint",
+      "bus": "left",
+      "command_id": 8,
+      "feedback_id": 55,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 50
+    },
+    {
+      "joint": "lr_tibia_joint",
+      "bus": "left",
+      "command_id": 9,
+      "feedback_id": 56,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 51
+    },
+    {
+      "joint": "rf_coxa_joint",
+      "bus": "right",
+      "command_id": 1,
+      "feedback_id": 22,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 17
+    },
+    {
+      "joint": "rf_femur_joint",
+      "bus": "right",
+      "command_id": 2,
+      "feedback_id": 23,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 18
+    },
+    {
+      "joint": "rf_tibia_joint",
+      "bus": "right",
+      "command_id": 3,
+      "feedback_id": 24,
+      "software_identifier_ascii": "7038_02",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 19
+    },
+    {
+      "joint": "rm_coxa_joint",
+      "bus": "right",
+      "command_id": 4,
+      "feedback_id": 38,
+      "software_identifier_ascii": "7038_02",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 33
+    },
+    {
+      "joint": "rm_femur_joint",
+      "bus": "right",
+      "command_id": 5,
+      "feedback_id": 39,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 34
+    },
+    {
+      "joint": "rm_tibia_joint",
+      "bus": "right",
+      "command_id": 6,
+      "feedback_id": 40,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 35
+    },
+    {
+      "joint": "rr_coxa_joint",
+      "bus": "right",
+      "command_id": 7,
+      "feedback_id": 54,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 49
+    },
+    {
+      "joint": "rr_femur_joint",
+      "bus": "right",
+      "command_id": 8,
+      "feedback_id": 55,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 50
+    },
+    {
+      "joint": "rr_tibia_joint",
+      "bus": "right",
+      "command_id": 9,
+      "feedback_id": 56,
+      "software_identifier_ascii": "5017_04",
+      "protocol_limits": {
+        "PMAX": 12.5,
+        "VMAX": 30.0,
+        "TMAX": 10.0
+      },
+      "timeout_raw": 2000,
+      "firmware_state": "disabled",
+      "previous_command_id": 51
+    }
+  ],
+  "source_report": "logs/id-migration-resumed/result.json",
+  "id_migration": {
+    "flash_save_acknowledged": true,
+    "power_cycle_verified": true,
+    "old_ids_respond": false,
+    "saved_motor_count": 18,
+    "power_cycle_report_sha256": "fecfc69383c02bd9e4eb42615bb5130b9845861206eabe9f59e63a3e23a9ae2d",
+    "power_cycle_report": "logs/id-power-cycle-verification.json"
+  },
+  "command_note": "18 disable commands during migration; no enable, motion or zeroing frames",
+  "parameter_write_note": "ESC_ID register only; 18 flash save requests",
+  "watchdog_verification": {
+    "timeout_ticks": 2000,
+    "tick_period_us": 50,
+    "nominal_timeout_ms": 100,
+    "power_cycle_verified": true,
+    "functional_probe_joints": [
+      "lf_coxa_joint",
+      "rf_tibia_joint"
+    ],
+    "exact_trip_time_measured": false,
+    "report": "logs/20261202_safety/watchdog-verification.json"
+  }
+}

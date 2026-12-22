@@ -70,6 +70,15 @@ bool SocketCanInterface::open(
     set_error(error, system_error("Failed to create CAN RAW socket"));
     return false;
   }
+  const int enable_timestamp = 1;
+  if (::setsockopt(socket_fd, SOL_SOCKET, SO_TIMESTAMPNS, &enable_timestamp,
+      sizeof(enable_timestamp)) < 0)
+  {
+    const auto message = system_error("Failed to enable CAN receive timestamps");
+    ::close(socket_fd);
+    set_error(error, message);
+    return false;
+  }
 
   struct ifreq interface_request {};
   std::memcpy(
@@ -143,7 +152,7 @@ bool SocketCanInterface::send(const CanFrame & frame, std::string * error) const
 
   ssize_t written = -1;
   do {
-    written = ::write(socket_fd_, &linux_frame, sizeof(linux_frame));
+    written = ::send(socket_fd_, &linux_frame, sizeof(linux_frame), MSG_DONTWAIT);
   } while (written < 0 && errno == EINTR);
 
   if (written < 0) {
@@ -195,9 +204,16 @@ ReceiveResult SocketCanInterface::receive(std::chrono::milliseconds timeout) con
   }
 
   struct can_frame linux_frame {};
+  struct iovec payload {&linux_frame, sizeof(linux_frame)};
+  alignas(struct cmsghdr) char diagnostics[CMSG_SPACE(sizeof(struct timespec))]{};
+  struct msghdr message {};
+  message.msg_iov = &payload;
+  message.msg_iovlen = 1;
+  message.msg_control = diagnostics;
+  message.msg_controllen = sizeof(diagnostics);
   ssize_t received = -1;
   do {
-    received = ::read(socket_fd_, &linux_frame, sizeof(linux_frame));
+    received = ::recvmsg(socket_fd_, &message, MSG_DONTWAIT);
   } while (received < 0 && errno == EINTR);
 
   if (received < 0) {
@@ -215,6 +231,20 @@ ReceiveResult SocketCanInterface::receive(std::chrono::milliseconds timeout) con
 
   ReceiveResult result;
   result.status = ReceiveStatus::kFrame;
+  result.local_sender = (message.msg_flags & MSG_DONTROUTE) != 0;
+  for (auto * header = CMSG_FIRSTHDR(&message); header != nullptr;
+    header = CMSG_NXTHDR(&message, header))
+  {
+    if (header->cmsg_level == SOL_SOCKET && header->cmsg_type == SCM_TIMESTAMPNS &&
+      header->cmsg_len >= CMSG_LEN(sizeof(struct timespec)))
+    {
+      struct timespec timestamp {};
+      std::memcpy(&timestamp, CMSG_DATA(header), sizeof(timestamp));
+      result.received_at = std::chrono::system_clock::time_point{} +
+        std::chrono::seconds(timestamp.tv_sec) + std::chrono::nanoseconds(timestamp.tv_nsec);
+      break;
+    }
+  }
   result.frame.id = static_cast<std::uint16_t>(linux_frame.can_id & CAN_SFF_MASK);
   result.frame.dlc = linux_frame.can_dlc;
   std::copy_n(linux_frame.data, linux_frame.can_dlc, result.frame.data.begin());

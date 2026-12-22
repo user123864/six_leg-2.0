@@ -4,6 +4,7 @@
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hexapod">
   <xacro:arg name="hardware_dry_run" default="true" />
+  <xacro:arg name="hardware_can_mode" default="virtual" />
   <xacro:arg name="hardware_plugin" default="hexapod_hardware/HexapodSystemHardware" />
   <xacro:arg name="publish_base_truth" default="false" />
   <xacro:arg
@@ -1124,6 +1125,7 @@
     publish_base_truth="$(arg publish_base_truth)"
     plugin="$(arg hardware_plugin)"
     dry_run="$(arg hardware_dry_run)"
+    can_mode="$(arg hardware_can_mode)"
     motor_config="$(arg hardware_motor_config)"
     left_can_interface="$(arg hardware_left_can_interface)"
     right_can_interface="$(arg hardware_right_can_interface)" />

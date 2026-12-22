@@ -90,6 +90,10 @@ install(
   INCLUDES DESTINATION include
 )
 
+add_executable(motor_config_check tools/motor_config_check.cpp)
+target_link_libraries(motor_config_check PRIVATE motor_bus_config)
+install(TARGETS motor_config_check RUNTIME DESTINATION lib/${PROJECT_NAME})
+
 option(HEXAPOD_CAN_BUILD_EXAMPLES "Build the standalone CAN codec example" OFF)
 if(HEXAPOD_CAN_BUILD_EXAMPLES)
   add_executable(motor_can_converter_example
@@ -140,6 +144,8 @@ if(BUILD_TESTING)
     COMMAND test_motor_bus_config
       ${CMAKE_CURRENT_SOURCE_DIR}/config/motors.yaml
   )
+  add_test(NAME motor_config_check COMMAND motor_config_check
+    ${CMAKE_CURRENT_SOURCE_DIR}/config/motors.yaml)
 
   if(TARGET socket_can_interface)
     add_executable(test_socket_can_interface

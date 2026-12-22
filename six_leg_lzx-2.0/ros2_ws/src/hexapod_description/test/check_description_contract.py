@@ -99,13 +99,18 @@ def parse_arguments():
     parser.add_argument("--xacro", type=Path, required=True)
     parser.add_argument("--mjcf", type=Path, required=True)
     parser.add_argument("--mesh-dir", type=Path, required=True)
+    parser.add_argument("--motor-config", type=Path,
+                        help="Override ROS package lookup for checks outside a ROS installation")
     return parser.parse_args()
 
 
 def main():
     args = parse_arguments()
+    command = [args.xacro_executable, str(args.xacro)]
+    if args.motor_config is not None:
+        command.append(f"hardware_motor_config:={args.motor_config.resolve()}")
     expanded = subprocess.run(
-        [args.xacro_executable, str(args.xacro)],
+        command,
         check=True,
         capture_output=True,
         text=True,

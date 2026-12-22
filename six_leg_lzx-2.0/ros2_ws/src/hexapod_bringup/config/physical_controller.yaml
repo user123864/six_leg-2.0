@@ -1,0 +1,4 @@
+motor_command_controller:
+  ros__parameters:
+    physical_interlock: true
+    command_timeout_sec: 0.1

@@ -23,6 +23,7 @@ struct Config {
   double max_stride = 0.04;  // metres, stance travel along its arc
   double smoothing_time = 0.12;  // time constant of each of three cascaded filters
   double max_update_dt = 0.02;
+  std::array<double, kLegCount> phase_offsets{{0., .5, 0., .5, 0., .5}};
 };
 
 struct FootReference {

@@ -1,0 +1,7 @@
+FROM hexapod-platform:whole-body-20261210-initial20
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/motor_motion.py tools/desktop/whole_body_motion.py /opt/hexapod/tools/desktop/
+COPY deploy/robot/jetson/coordinates-20261204/motors.bench.yaml /opt/hexapod/deploy/robot/jetson/coordinates-20261204/motors.bench.yaml
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_single_*.py' && \
+    python3 -B -m unittest discover -s /opt/hexapod/scripts/deployment -p 'test_*body*.py'

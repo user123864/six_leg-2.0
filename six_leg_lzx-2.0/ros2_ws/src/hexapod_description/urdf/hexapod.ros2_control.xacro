@@ -21,7 +21,7 @@
 
   <xacro:macro
     name="hexapod_ros2_control"
-    params="dry_run motor_config left_can_interface right_can_interface plugin publish_base_truth">
+    params="dry_run can_mode motor_config left_can_interface right_can_interface plugin publish_base_truth">
     <ros2_control name="HexapodSystem" type="system">
       <hardware>
         <plugin>${plugin}</plugin>
@@ -40,6 +40,7 @@
           <param name="dry_run">false</param>
         </xacro:unless>
         <param name="motor_config">${motor_config}</param>
+        <param name="can_mode">${can_mode}</param>
         <param name="left_can_interface">${left_can_interface}</param>
         <param name="right_can_interface">${right_can_interface}</param>
       </hardware>

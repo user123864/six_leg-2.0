@@ -1,10 +1,16 @@
 FROM ros:humble-ros-base-jammy
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN apt-get update && apt-get install -y --no-install-recommends \
+ARG UBUNTU_PORTS_MIRROR=http://ports.ubuntu.com/ubuntu-ports
+ARG ROS2_APT_MIRROR=http://packages.ros.org/ros2/ubuntu
+RUN sed -i "s|http://ports.ubuntu.com/ubuntu-ports|${UBUNTU_PORTS_MIRROR}|g" /etc/apt/sources.list && \
+    find /etc/apt/sources.list.d -name 'ros2*' -exec \
+        sed -i -e "s|http://packages.ros.org/ros2/ubuntu|${ROS2_APT_MIRROR}|g" \
+        -e 's/^Types: deb deb-src$/Types: deb/' -e '/^deb-src /d' {} \; && \
+    apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && apt-get install -y --no-install-recommends \
     libyaml-cpp-dev python3-yaml \
     ros-humble-controller-manager ros-humble-controller-interface \
-    ros-humble-hardware-interface ros-humble-pluginlib \
+    ros-humble-hardware-interface ros-humble-pluginlib ros-humble-nav-msgs \
     ros-humble-realtime-tools ros-humble-joint-state-broadcaster \
     ros-humble-robot-state-publisher ros-humble-xacro ros-humble-ros2controlcli \
     && rm -rf /var/lib/apt/lists/*

@@ -1,12 +1,24 @@
 # 六足机器人控制工程：当前实现与后续计划
 
-更新日期：2026-11-09
+更新日期：2026-12-22
 
 本工程基于 ROS 2 Humble，目标是让同一套机器人模型、步态、安全检查和控制算法用于 MuJoCo 仿真与六足实物机器人。控制核心主要使用 C++17，数学库为 Eigen，机器人模型使用 Pinocchio；Python 用于启动、离线仿真和测试，Xacro/XML、YAML、JSON 用于模型和配置。
 
-**当前进度：基础模型、步态、安全核心及离线 MuJoCo 闭环已有实现；ROS 控制入口和虚拟硬件链路已有代码；IMU 目前只完成数据接口。完整状态估计、WBC、MPC、ROS–MuJoCo 运行桥接以及实物控制闭环尚未完成。**
+**当前进度：基础模型、步态、安全核心及离线 MuJoCo 闭环已有实现；ROS 控制入口和虚拟硬件链路已有代码；IMU 已整理通用接口、H30 驱动及 ROS 适配包，实机约 200 Hz 原始数据已接通，安装标定与控制接入待完成。完整状态估计、WBC、MPC、ROS–MuJoCo 运行桥接以及实物控制闭环尚未完成。**
 
 本文以当前源代码为准。原有 `read.me.ppt` 是早期结构设计参考，不代表其中功能均已实现。
+
+## 当前代码入口
+
+| 用途 | 入口与当前状态 |
+|---|---|
+| Jetson 部署与整机诊断 | [Docker 实机入口](deploy/docker/physical.md)、[无 IMU 台架入口](docs/04-no-imu-bench.md)、[软件急停](docs/software-estop.md) |
+| 桌面控制台 | [控制台说明](docs/02-windows-dryrun-console.md)、[单关节调试](docs/single-motor-validation-2026-12-04.md)、[单腿 IK](docs/single-leg-console.md) |
+| 整机姿态和四方向轨迹 | [整机控制](docs/whole-body-deployment-2026-12-10.md)、[前后左右轨迹预览](docs/four-direction-walking-2026-12-13.md)。实机步行待落地验收 |
+| IMU 采集 | [H30 独立采集](docs/imu-runtime-2026-12-13.md)。已验证约 200 Hz 原始数据，机身安装标定待完成 |
+| 穆乔科仿真 | [模型与运行说明](ros2_ws/src/hexapod_description/mujoco/README.md) |
+
+现场标定与电机配置位于 `deploy/robot/jetson/`。本地采集、构建输出和临时文件保存在 `output/`、`logs/`、`tmp/` 等目录。
 
 ## 1. 目录与模块分工
 
@@ -19,7 +31,8 @@
 | hexapod_gait | 站立、单腿抬起、三角步态、足端参考与计划接触 | 核心和离线闭环已实现，尚未接入 ROS 步态运行入口 |
 | hexapod_controllers | 接收完整电机命令并写入 ros2_control | 已有电机命令控制器；高层 WBC/MPC 尚未实现 |
 | hexapod_safety | 命令、反馈、IMU、急停及故障状态机 | 核心已实现；ROS 控制器目前只接入命令检查 |
-| hexapod_estimation | 传感器接口及后续状态估计 | 目前仅实现陀螺仪/IMU 数据接口 |
+| hexapod_estimation | 传感器接口及后续状态估计 | IMU 缓存、有效性、安装旋转；状态融合待实现 |
+| hexapod_estimation_ros | H30 的 ROS 适配与启动 | 独立采集已运行；安装标定与控制接入待完成 |
 | hexapod_hardware | ros2_control 与底层电机通信的适配 | 已有 dry-run 和 vcan 路径；真实 CAN 接口仍被限制 |
 | hexapod_can | 电机 MIT 协议编解码、地址路由与 SocketCAN | 已有协议与传输代码、单元及 vcan 集成测试工具 |
 | hexapod_interfaces | ROS 电机命令消息定义 | 已实现 |
@@ -91,7 +104,7 @@ ROS 电机控制器目前只调用命令合法性与限位检查。完整 Safety
 
 角速度的坐标转换只需要安装朝向，不需要平移位置；安装位置预留给后续加速度杆臂补偿。当前接口不读取模型中的占位安装变换，不假定实物安装位置。
 
-尚未实现设备驱动、ROS 订阅、姿态融合、机身速度或位置估计，也尚未将 MuJoCo IMU 数据接入该接口。
+H30 厂商驱动、ROS 订阅适配与统一启动配置已归入主工程，详见 [IMU 代码整理](docs/imu-code-inventory-2026-12-13.md)。实机原始数据采集约 200 Hz，见 [采集记录](docs/imu-runtime-2026-12-13.md)。安装标定、姿态融合、机身速度或位置估计尚待完成；MuJoCo IMU 也尚未接入该接口。
 
 入口：[IMU 接口说明](ros2_ws/src/hexapod_estimation/README.md)、[接口头文件](ros2_ws/src/hexapod_estimation/include/hexapod_estimation/imu_interface.hpp)。
 

@@ -166,7 +166,7 @@ int main(int argc, char ** argv)
 
   const hexapod_can::MotorCommand command{100.0F, 1.0F, 0.0F, 0.0F, 0.0F};
   hexapod_can::CanFrame expected_command;
-  expected_command.id = 0x11;
+  expected_command.id = 0x01;
   expected_command.dlc = 8;
   expected_command.data = {0x7F, 0xFF, 0x7F, 0xF3, 0x33, 0x33, 0x37, 0xFF};
 
@@ -191,7 +191,7 @@ int main(int argc, char ** argv)
   }
 
   hexapod_can::CanFrame lifecycle_frame;
-  lifecycle_frame.id = 0x11;
+  lifecycle_frame.id = 0x01;
   lifecycle_frame.dlc = 8;
   lifecycle_frame.data.fill(0xFF);
 

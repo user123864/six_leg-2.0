@@ -1,0 +1,11 @@
+ARG BASE_IMAGE=hexapod-platform:bench-20261204-software-estop
+FROM ${BASE_IMAGE}
+COPY ros2_ws/src/hexapod_bringup /ws/src/hexapod_bringup
+RUN source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && \
+    colcon build --executor sequential --packages-select hexapod_bringup --cmake-args -DBUILD_TESTING=ON && \
+    colcon test --executor sequential --return-code-on-test-failure --packages-select hexapod_bringup && \
+    colcon test-result --test-result-base build/hexapod_bringup --verbose
+COPY scripts/deployment /opt/hexapod/scripts/deployment
+COPY tools/desktop/motor_motion.py /opt/hexapod/tools/desktop/motor_motion.py
+COPY tools/dm4310_single/protocol.py /opt/hexapod/tools/dm4310_single/protocol.py
+RUN python3 -m unittest discover -s /opt/hexapod/scripts/deployment -p test_single_motor_session.py

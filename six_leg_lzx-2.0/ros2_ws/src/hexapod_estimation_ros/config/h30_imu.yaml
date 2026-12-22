@@ -1,0 +1,42 @@
+# Single source of truth for both nodes started by h30_imu.launch.py.
+# The node names below MUST match the `name=` fields in the launch file.
+
+yesense_pub:
+  ros__parameters:
+    serial_port: "/dev/wheeltec_IMU"
+    baud_rate: 460800
+    driver_type: "ros_serial"
+    frame_id: "imu_sensor"
+    imu_topic_ros: "imu/data_raw"
+    imu_topic: "yesense/imu_data"
+
+    # Jetson Nano has 4 cores; leaving affinity/scheduling alone is safest.
+    cpu_affinity: -1
+    rt_priority: 0
+
+    # MUST stay false: when true the SDK writes a UTC stamp into header.stamp
+    # and does not set header.frame_id, which breaks ImuInterface's frame check.
+    utc_to_all_headers: false
+    pps_time: false
+    utc_timezone_offset: 8
+
+h30_imu_bridge:
+  ros__parameters:
+    imu_topic: "/imu/data_raw"
+    sensor_frame: "imu_sensor"
+    base_frame: "base_link"
+    timeout_ms: 100          # same 100 ms freshness rule as hexapod_safety
+    status_hz: 10.0
+
+    # Optional fields are only filled when the device actually provides them.
+    use_specific_force: true
+    # The SDK publishes (0,0,0,0) when quaternion output is disabled. Keep this
+    # false until YIS Manager enables quaternion/euler output in VRU/AHRS mode.
+    use_orientation: false
+
+    # Mounting pose stays UNCALIBRATED by default, independent of the imu_link
+    # placeholder in the URDF. Fill in real measured values before enabling it.
+    mount_calibrated: false
+    sensor_to_base_quaternion: [0.0, 0.0, 0.0, 1.0]   # [x, y, z, w], placeholder only
+    mount_position_known: false
+    mount_position_in_base: [0.0, 0.0, 0.0]           # reserved for lever-arm compensation

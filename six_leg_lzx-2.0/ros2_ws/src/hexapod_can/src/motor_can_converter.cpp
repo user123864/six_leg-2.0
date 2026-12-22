@@ -1,9 +1,42 @@
 #include "hexapod_can/motor_can_converter.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 namespace motor_can {
+
+FirmwareState firmware_state(std::uint16_t id, std::uint8_t raw, bool nibble_only) noexcept
+{
+  const auto low = static_cast<std::uint8_t>(id & 0x0F);
+  if ((raw & 0x0F) != low) {return FirmwareState::Ambiguous;}
+  // J4310 V1.1 manual V1.3 p12: D[0] = ID | (ERR << 4),
+  // ID is the low eight bits of CAN_ID; ERR also includes faults 3, 4, 5.
+  // An ID bit can hide an ERR bit, including a fault bit. Enumerate all
+  // valid candidates rather than treating a matching enable bit as proof.
+  constexpr std::array<unsigned, 12> statuses{0, 1, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14};
+  const auto classify = [](unsigned code) {
+      if (code == 0) {return FirmwareState::Disabled;}
+      if (code == 1) {return FirmwareState::Enabled;}
+      if (code == 3 || code == 4 || code == 5 || (code >= 8 && code <= 14)) {
+        return FirmwareState::Fault;
+      }
+      return FirmwareState::Ambiguous;
+    };
+  if (nibble_only) {
+    return classify(raw >> 4);
+  }
+  bool found = false;
+  auto result = FirmwareState::Ambiguous;
+  for (const auto code : statuses) {
+    if (raw != (low | (code << 4)) && raw != ((id & 0xFF) | (code << 4))) {continue;}
+    const auto candidate = classify(code);
+    if (found && candidate != result) {return FirmwareState::Ambiguous;}
+    result = candidate;
+    found = true;
+  }
+  return result;
+}
 namespace {
 
 constexpr float kKpMin = 0.0F;
@@ -156,6 +189,7 @@ std::optional<MotorFeedback> MotorCanConverter::decode_feedback(
       velocity_raw, -limits_.velocity_max, limits_.velocity_max, 12),
     uint_to_float(
       torque_raw, -limits_.torque_max, limits_.torque_max, 12),
+    data[0],
   };
 }
 

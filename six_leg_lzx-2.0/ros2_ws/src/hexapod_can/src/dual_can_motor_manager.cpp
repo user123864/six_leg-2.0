@@ -261,7 +261,10 @@ JointFeedbackResult DualCanMotorManager::receive_feedback(
   if (received.status == ReceiveStatus::kError) {
     return feedback_error(FeedbackStatus::kTransportError, received.error);
   }
-  return decode_feedback(bus, received.frame);
+  auto result = decode_feedback(bus, received.frame);
+  result.received_at = received.received_at;
+  result.local_sender = received.local_sender;
+  return result;
 }
 
 SocketCanInterface & DualCanMotorManager::interface(CanBus bus) noexcept

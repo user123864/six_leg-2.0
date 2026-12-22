@@ -20,6 +20,34 @@ ROS 2 Humble description package for the six-legged robot.
   RViz model inspection;
 - `test/check_description_contract.py`: URDF/MJCF/mesh consistency checks.
 
+## 普通 URDF 导出与直接加载
+
+项目已经包含 MuJoCo XML：`mujoco/hexapod_dynamic.xml`；ROS 源模型是
+`urdf/hexapod.urdf.xacro`。需要普通 `.urdf` 时，直接展开这份规范源模型，
+无需从 MJCF 反向转换。导出工具同时复制既有 MJCF 和全部网格，保持相对路径。
+
+在项目根目录执行（Python 环境需要 `xacro`，无需安装 ROS）：
+
+```bash
+python3 scripts/development/export_robot_model.py
+# 可选：环境中安装 mujoco 后，实际编译检查 URDF 和 MJCF：
+python3 scripts/development/export_robot_model.py --validate-mujoco \
+  --output-dir output/models/hexapod-validated
+```
+
+默认输出 `output/models/hexapod/`：
+
+- `hexapod.urdf`：普通 URDF，18 个转动关节、6 个足端坐标系和 IMU 坐标系；
+- `meshes/`：19 个 STL，URDF 通过相对路径引用；
+- `mujoco/hexapod_dynamic.xml`：原 MuJoCo 模型，仍通过 `../meshes/` 引用网格；
+- `manifest.json`：源文件和输出文件 SHA-256、关节顺序、验证结果。
+
+请整体复制输出目录。导出工具拒绝覆盖既有目录；重新导出时选择新目录。
+普通 URDF 去除了 `ros2_control` 扩展，便于模型查看器或运动学库导入，
+在 MuJoCo 中直接导入时为固定基座、无执行器。运行原有浮动基座动力学、
+地面接触、18 路执行器及仿真传感器，应加载 XML；ROS 控制启动继续使用源 Xacro。
+模型导出不会完成实物电机的机械零位、正方向或 IMU 安装标定。
+
 ## Model decisions
 
 The original SolidWorks URDF is retained geometrically, with its package URI

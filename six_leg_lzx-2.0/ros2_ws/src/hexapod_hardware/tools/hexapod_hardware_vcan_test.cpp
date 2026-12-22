@@ -26,7 +26,7 @@ constexpr std::array<const char *, 18> kJointNames{
   "rr_coxa_joint", "rr_femur_joint", "rr_tibia_joint"};
 
 constexpr std::array<std::uint16_t, 9> kBusCommandIds{
-  0x11, 0x12, 0x13, 0x21, 0x22, 0x23, 0x31, 0x32, 0x33};
+  1, 2, 3, 4, 5, 6, 7, 8, 9};
 
 hardware_interface::InterfaceInfo interface(const std::string & name)
 {
@@ -121,7 +121,7 @@ bool first_command_matches(const std::vector<hexapod_can::CanFrame> & frames)
   const std::array<std::uint8_t, 8> expected{
     0x7F, 0xFF, 0x7F, 0xF3, 0x33, 0x33, 0x37, 0xFF};
   return frames.size() == kBusCommandIds.size() &&
-         frames.front().id == 0x11 &&
+         frames.front().id == 0x01 &&
          frames.front().dlc == 8 &&
          frames.front().data == expected;
 }

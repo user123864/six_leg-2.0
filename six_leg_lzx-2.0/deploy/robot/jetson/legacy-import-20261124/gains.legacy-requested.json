@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "gains": {
+    "lf_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "lf_femur_joint": {
+      "kp": 40.0,
+      "kd": 0.8
+    },
+    "lf_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    },
+    "lm_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "lm_femur_joint": {
+      "kp": 45.0,
+      "kd": 0.8
+    },
+    "lm_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    },
+    "lr_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "lr_femur_joint": {
+      "kp": 40.0,
+      "kd": 0.8
+    },
+    "lr_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    },
+    "rf_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "rf_femur_joint": {
+      "kp": 40.0,
+      "kd": 0.8
+    },
+    "rf_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    },
+    "rm_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "rm_femur_joint": {
+      "kp": 45.0,
+      "kd": 0.8
+    },
+    "rm_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    },
+    "rr_coxa_joint": {
+      "kp": 25.0,
+      "kd": 0.5
+    },
+    "rr_femur_joint": {
+      "kp": 45.0,
+      "kd": 0.8
+    },
+    "rr_tibia_joint": {
+      "kp": 30.0,
+      "kd": 0.8
+    }
+  }
+}

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <chrono>
 #include <exception>
 #include <iterator>
 #include <limits>
@@ -14,6 +15,23 @@
 
 namespace hexapod_controllers {
 namespace {
+
+std::int64_t steady_nanoseconds()
+{
+  return std::chrono::duration_cast<std::chrono::nanoseconds>(
+    std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+bool fresh_at(std::int64_t received, std::int64_t now, std::int64_t timeout)
+{
+  return received > 0 && received <= now && now - received <= timeout;
+}
+
+std::int64_t message_stamp_ns(const builtin_interfaces::msg::Time & stamp)
+{
+  if (stamp.sec < 0 || stamp.nanosec >= 1000000000U) {return 0;}
+  return static_cast<std::int64_t>(stamp.sec) * 1000000000LL + stamp.nanosec;
+}
 
 constexpr std::size_t kInvalidIndex = std::numeric_limits<std::size_t>::max();
 
@@ -109,6 +127,8 @@ controller_interface::CallbackReturn MotorCommandController::on_init()
 {
   try {
     auto_declare<double>("command_timeout_sec", 0.1);
+    auto_declare<bool>("physical_interlock", false);
+    auto_declare<std::string>("physical_control_mode", "locomotion");
   } catch (const std::exception & error) {
     RCLCPP_ERROR(get_node()->get_logger(), "Failed to declare parameters: %s", error.what());
     return controller_interface::CallbackReturn::ERROR;
@@ -146,6 +166,41 @@ controller_interface::CallbackReturn MotorCommandController::on_configure(
     return controller_interface::CallbackReturn::ERROR;
   }
   command_timeout_nanoseconds_ = static_cast<std::int64_t>(command_timeout_sec_ * 1.0e9);
+  physical_interlock_ = get_node()->get_parameter("physical_interlock").as_bool();
+  const auto mode = get_node()->get_parameter("physical_control_mode").as_string();
+  if ((mode != "locomotion" && mode != "bench") || (mode == "bench" && !physical_interlock_)) {
+    RCLCPP_ERROR(get_node()->get_logger(), "bench requires physical_interlock; unknown control mode rejected");
+    return controller_interface::CallbackReturn::ERROR;
+  }
+  bench_mode_ = mode == "bench";
+  last_estop_ok_ns_.store(0);
+  last_odometry_ok_ns_.store(0);
+  estop_latched_.store(false);
+  estop_subscription_.reset();
+  odometry_subscription_.reset();
+  if (physical_interlock_) {
+    estop_subscription_ = get_node()->create_subscription<std_msgs::msg::Bool>(
+      "/hexapod/estop", 1, [this](std_msgs::msg::Bool::ConstSharedPtr message) {
+        if (message->data) {estop_latched_.store(true);}
+        else {last_estop_ok_ns_.store(steady_nanoseconds());}
+      });
+    if (!bench_mode_) {
+      odometry_subscription_ = get_node()->create_subscription<nav_msgs::msg::Odometry>(
+      "/odometry/filtered", rclcpp::SensorDataQoS(),
+      [this](nav_msgs::msg::Odometry::ConstSharedPtr message) {
+        const auto stamp = message_stamp_ns(message->header.stamp);
+        const auto wall_now = get_node()->now().nanoseconds();
+        const auto & q = message->pose.pose.orientation;
+        const double norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
+        const bool valid = message->header.frame_id == "odom" &&
+          message->child_frame_id == "base_link" &&
+          fresh_at(stamp, wall_now, command_timeout_nanoseconds_) &&
+          std::isfinite(norm) && std::abs(norm - 1.0) <= 1.0e-3 &&
+          1.0 - 2.0 * (q.x * q.x + q.y * q.y) / norm >= std::sqrt(0.5);
+        last_odometry_ok_ns_.store(valid ? steady_nanoseconds() - (wall_now - stamp) : 0);
+      });
+    }
+  }
 
   command_buffer_.writeFromNonRT(BufferedCommand{});
   command_subscription_ =
@@ -155,12 +210,20 @@ controller_interface::CallbackReturn MotorCommandController::on_configure(
     [this](const hexapod_interfaces::msg::MotorCommandArray::SharedPtr message) {
       BufferedCommand buffered;
       std::string error;
+      const auto wall_now = get_node()->now().nanoseconds();
+      const auto stamp = message_stamp_ns(message->header.stamp);
+      if (physical_interlock_ && !fresh_at(stamp, wall_now, command_timeout_nanoseconds_))
+      {
+        command_buffer_.writeFromNonRT(BufferedCommand{});
+        return;
+      }
       if (!parse_motor_command_array(*message, buffered.setpoint, error)) {
         command_buffer_.writeFromNonRT(BufferedCommand{});
         RCLCPP_WARN(get_node()->get_logger(), "Rejected motor command: %s", error.c_str());
         return;
       }
-      buffered.received_nanoseconds = get_node()->now().nanoseconds();
+      buffered.received_nanoseconds = physical_interlock_ ?
+        steady_nanoseconds() - (wall_now - stamp) : wall_now;
       buffered.valid = true;
       command_buffer_.writeFromNonRT(buffered);
     });
@@ -196,10 +259,13 @@ controller_interface::return_type MotorCommandController::update(
   const rclcpp::Duration & /*period*/)
 {
   const auto * buffered = command_buffer_.readFromRT();
-  const auto now = time.nanoseconds();
+  const auto now = physical_interlock_ ? steady_nanoseconds() : time.nanoseconds();
   if (!buffered->valid ||
     now < buffered->received_nanoseconds ||
-    now - buffered->received_nanoseconds > command_timeout_nanoseconds_)
+    now - buffered->received_nanoseconds > command_timeout_nanoseconds_ ||
+    (physical_interlock_ && (estop_latched_.load() ||
+      !fresh_at(last_estop_ok_ns_.load(), now, command_timeout_nanoseconds_) ||
+      (!bench_mode_ && !fresh_at(last_odometry_ok_ns_.load(), now, command_timeout_nanoseconds_)))))
   {
     write_zero_commands();
     return controller_interface::return_type::OK;

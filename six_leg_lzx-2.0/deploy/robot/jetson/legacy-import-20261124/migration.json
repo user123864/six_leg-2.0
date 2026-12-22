@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "coordinate_alignment_confirmed": false,
+  "automatic_motion_enabled": false,
+  "directions": {
+    "confirmed": true,
+    "updated_at": "2026-03-21 19:58:11",
+    "source": "spider_pose",
+    "legs": {
+      "FL": [
+        1,
+        1,
+        1
+      ],
+      "ML": [
+        1,
+        1,
+        1
+      ],
+      "RL": [
+        1,
+        1,
+        1
+      ],
+      "FR": [
+        1,
+        1,
+        1
+      ],
+      "MR": [
+        1,
+        1,
+        1
+      ],
+      "RR": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "joints": [
+    {
+      "joint": "lf_coxa_joint",
+      "index": 0,
+      "bus": "left",
+      "command_id": 17,
+      "feedback_id": 22,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "lf_femur_joint",
+      "index": 1,
+      "bus": "left",
+      "command_id": 18,
+      "feedback_id": 23,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 40.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 40.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "lf_tibia_joint",
+      "index": 2,
+      "bus": "left",
+      "command_id": 19,
+      "feedback_id": 24,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "lm_coxa_joint",
+      "index": 3,
+      "bus": "left",
+      "command_id": 33,
+      "feedback_id": 38,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "lm_femur_joint",
+      "index": 4,
+      "bus": "left",
+      "command_id": 34,
+      "feedback_id": 39,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 45.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 45.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "lm_tibia_joint",
+      "index": 5,
+      "bus": "left",
+      "command_id": 35,
+      "feedback_id": 40,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "lr_coxa_joint",
+      "index": 6,
+      "bus": "left",
+      "command_id": 49,
+      "feedback_id": 54,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "lr_femur_joint",
+      "index": 7,
+      "bus": "left",
+      "command_id": 50,
+      "feedback_id": 55,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 40.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 40.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "lr_tibia_joint",
+      "index": 8,
+      "bus": "left",
+      "command_id": 51,
+      "feedback_id": 56,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rf_coxa_joint",
+      "index": 9,
+      "bus": "right",
+      "command_id": 17,
+      "feedback_id": 22,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "rf_femur_joint",
+      "index": 10,
+      "bus": "right",
+      "command_id": 18,
+      "feedback_id": 23,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 40.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 40.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rf_tibia_joint",
+      "index": 11,
+      "bus": "right",
+      "command_id": 19,
+      "feedback_id": 24,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rm_coxa_joint",
+      "index": 12,
+      "bus": "right",
+      "command_id": 33,
+      "feedback_id": 38,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "rm_femur_joint",
+      "index": 13,
+      "bus": "right",
+      "command_id": 34,
+      "feedback_id": 39,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 45.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 45.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rm_tibia_joint",
+      "index": 14,
+      "bus": "right",
+      "command_id": 35,
+      "feedback_id": 40,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rr_coxa_joint",
+      "index": 15,
+      "bus": "right",
+      "command_id": 49,
+      "feedback_id": 54,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 25.0,
+        "init_kd": 0.5,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.0472,
+        1.0472
+      ],
+      "requested_gains": {
+        "kp": 25.0,
+        "kd": 0.5
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.5
+      }
+    },
+    {
+      "joint": "rr_femur_joint",
+      "index": 16,
+      "bus": "right",
+      "command_id": 50,
+      "feedback_id": 55,
+      "legacy": {
+        "joint_min": -1.57,
+        "joint_max": 1.57,
+        "init_kp": 45.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "requested_gains": {
+        "kp": 45.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    },
+    {
+      "joint": "rr_tibia_joint",
+      "index": 17,
+      "bus": "right",
+      "command_id": 51,
+      "feedback_id": 56,
+      "legacy": {
+        "joint_min": -2.61,
+        "joint_max": 2.09,
+        "init_kp": 30.0,
+        "init_kd": 0.8,
+        "kp_min": 1.0,
+        "kp_max": 20.0,
+        "kd_min": 0.0,
+        "kd_max": 2.0
+      },
+      "legacy_direction": 1,
+      "urdf_position_limits_rad": [
+        -2.3562,
+        2.3562
+      ],
+      "requested_gains": {
+        "kp": 30.0,
+        "kd": 0.8
+      },
+      "bounded_gains": {
+        "kp": 20.0,
+        "kd": 0.8
+      }
+    }
+  ],
+  "presets": {
+    "left": {
+      "neutral": {
+        "degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "radians": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spider": {
+        "degrees": [
+          0.0,
+          -30.0,
+          100.0
+        ],
+        "radians": [
+          0.0,
+          -0.5235987755982988,
+          1.7453292519943295
+        ]
+      },
+      "walk_ready": {
+        "degrees": [
+          0.0,
+          -35.0,
+          110.0
+        ],
+        "radians": [
+          0.0,
+          -0.6108652381980153,
+          1.9198621771937625
+        ]
+      },
+      "stand": {
+        "degrees": [
+          0.0,
+          -45.0,
+          120.0
+        ],
+        "radians": [
+          0.0,
+          -0.7853981633974483,
+          2.0943951023931953
+        ]
+      },
+      "lift": {
+        "degrees": [
+          0.0,
+          -20.0,
+          80.0
+        ],
+        "radians": [
+          0.0,
+          -0.3490658503988659,
+          1.3962634015954636
+        ]
+      }
+    },
+    "right": {
+      "neutral": {
+        "degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "radians": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "spider": {
+        "degrees": [
+          0.0,
+          -30.0,
+          100.0
+        ],
+        "radians": [
+          0.0,
+          -0.5235987755982988,
+          1.7453292519943295
+        ]
+      },
+      "walk_ready": {
+        "degrees": [
+          0.0,
+          -35.0,
+          110.0
+        ],
+        "radians": [
+          0.0,
+          -0.6108652381980153,
+          1.9198621771937625
+        ]
+      },
+      "stand": {
+        "degrees": [
+          0.0,
+          -45.0,
+          120.0
+        ],
+        "radians": [
+          0.0,
+          -0.7853981633974483,
+          2.0943951023931953
+        ]
+      },
+      "lift": {
+        "degrees": [
+          0.0,
+          -20.0,
+          80.0
+        ],
+        "radians": [
+          0.0,
+          -0.3490658503988659,
+          1.3962634015954636
+        ]
+      }
+    }
+  },
+  "warnings": [
+    "lf_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "lf_femur_joint: XML init gains exceed the configured direct-command limits",
+    "lf_tibia_joint: XML init gains exceed the configured direct-command limits",
+    "lm_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "lm_femur_joint: XML init gains exceed the configured direct-command limits",
+    "lm_tibia_joint: XML init gains exceed the configured direct-command limits",
+    "lr_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "lr_femur_joint: XML init gains exceed the configured direct-command limits",
+    "lr_tibia_joint: XML init gains exceed the configured direct-command limits",
+    "rf_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "rf_femur_joint: XML init gains exceed the configured direct-command limits",
+    "rf_tibia_joint: XML init gains exceed the configured direct-command limits",
+    "rm_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "rm_femur_joint: XML init gains exceed the configured direct-command limits",
+    "rm_tibia_joint: XML init gains exceed the configured direct-command limits",
+    "rr_coxa_joint: XML init gains exceed the configured direct-command limits",
+    "rr_femur_joint: XML init gains exceed the configured direct-command limits",
+    "rr_tibia_joint: XML init gains exceed the configured direct-command limits"
+  ],
+  "gains_policy": "bounded reproduces MITDriver.send_command clamping; requested preserves XML init values. Legacy smooth trajectory bypasses that Python clamp.",
+  "remaining": [
+    "URDF direction and motor-zero relationship",
+    "Physical velocity and effort operating limits",
+    "Firmware enable/disable status encoding"
+  ],
+  "sources": [
+    {
+      "path": "/home/robot/dual_side_control/config/joint_direction_map.json",
+      "sha256": "45d17803f0398dabba5ed34ac25551d9852701f19a3c81d783a9f6c0cdff7b63"
+    },
+    {
+      "path": "ros2_ws/src/hexapod_can/config/motors.yaml",
+      "sha256": "9c7ac7525bbe1d82f91fef122c46cb79744e7e38f741b13276e234a8df8d2a32"
+    },
+    {
+      "path": "ros2_ws/src/hexapod_description/urdf/hexapod.urdf.xacro",
+      "sha256": "d873c48867acec3acda66d559d04d3348dc1ee575964d037e27e367c80c63e74"
+    },
+    {
+      "path": "/home/robot/dual_side_control/config/left_side.xml",
+      "sha256": "4bb506290f9fa8ffcb16dc80b51890cb5ed877bc5b9fbc847a111847ba451f4f"
+    },
+    {
+      "path": "/home/robot/dual_side_control/config/right_side.xml",
+      "sha256": "6c54e8bd0b1cb90b95e302393d22319153e24a0236f1c554a762a427908daf3b"
+    }
+  ]
+}

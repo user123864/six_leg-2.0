@@ -73,7 +73,7 @@ hardware_interface::HardwareInfo make_valid_info()
 
 }  // namespace
 
-int main()
+int main(int argc, char ** argv)
 {
   using CallbackReturn =
     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
@@ -124,7 +124,32 @@ int main()
     hexapod_hardware::HexapodSystemHardware hardware;
     failures += check(
       hardware.on_init(info) == CallbackReturn::ERROR,
-      "physical CAN interface names must remain blocked");
+      "true CAN interfaces must be rejected in the default virtual mode");
+  }
+
+  if (argc == 2) {
+    {
+      auto info = make_valid_info();
+      info.hardware_parameters["dry_run"] = "false";
+      info.hardware_parameters["can_mode"] = "raw_observe";
+      info.hardware_parameters["motor_config"] = argv[1];
+      info.hardware_parameters["left_can_interface"] = "can0";
+      info.hardware_parameters["right_can_interface"] = "can1";
+      hexapod_hardware::HexapodSystemHardware hardware;
+      failures += check(hardware.on_init(info) == CallbackReturn::SUCCESS,
+        "raw passive observation must not require invented calibration");
+    }
+    for (const char * mode : {"physical", "read_only"}) {
+      auto info = make_valid_info();
+      info.hardware_parameters["dry_run"] = "false";
+      info.hardware_parameters["can_mode"] = mode;
+      info.hardware_parameters["motor_config"] = argv[1];
+      info.hardware_parameters["left_can_interface"] = "can0";
+      info.hardware_parameters["right_can_interface"] = "can1";
+      hexapod_hardware::HexapodSystemHardware hardware;
+      failures += check(hardware.on_init(info) == CallbackReturn::ERROR,
+        "physical profiles require measured calibration for every joint");
+    }
   }
 
   {

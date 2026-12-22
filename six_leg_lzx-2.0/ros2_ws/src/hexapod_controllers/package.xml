@@ -14,10 +14,12 @@
   <depend>hardware_interface</depend>
   <depend>hexapod_interfaces</depend>
   <depend>hexapod_safety</depend>
+  <depend>nav_msgs</depend>
   <depend>pluginlib</depend>
   <depend>rclcpp</depend>
   <depend>rclcpp_lifecycle</depend>
   <depend>realtime_tools</depend>
+  <depend>std_msgs</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

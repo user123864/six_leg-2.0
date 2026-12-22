@@ -38,14 +38,12 @@ CanFrame <-> socket_can_interface <-> can0 / can1
 地址表位于 `config/motors.yaml`。左侧 9 个电机使用 `can0`，右侧 9 个
 电机使用 `can1`；两个接口是独立总线，因此允许使用相同的一组 CAN ID。
 
-每个电机均遵循同一规则：
+命令 ID（ESC_ID）和反馈 ID（MST_ID）是独立参数。当前每条总线的命令 ID
+使用 1～9，反馈 ID 保留原来的 0x16/17/18、0x26/27/28、0x36/37/38。
+命令 ID 小于 16，避免与反馈首字节中的状态位重叠。
 
-```text
-feedback_id = command_id + 0x05
-```
-
-配置中显式列出 18 个关节及其命令、反馈 ID，测试会检查关节顺序、总线、
-地址范围、同一总线内的重复地址以及上述偏移规则。
+配置显式列出 18 个关节及其命令、反馈 ID。校验关节顺序、总线、地址范围、
+同一总线内各类地址唯一且命令与反馈地址不交叉，保留 0x7FF 给参数服务。
 
 ## 后续在本包补充
 
@@ -58,7 +56,7 @@ feedback_id = command_id + 0x05
 ## 双 CAN 电机管理
 
 `MotorBusConfig` 使用 `yaml-cpp` 读取并再次校验 `motors.yaml`，包括 18 个索引、
-左右接口、同一总线内的重复地址和 `feedback_id = command_id + 0x05` 规则。
+左右接口、同一总线内的重复地址、命令/反馈地址交叉及保留地址。
 
 `DualCanMotorManager` 把配置、MIT 编解码和两条 SocketCAN 接口连接起来：
 
@@ -171,8 +169,8 @@ ros2 run hexapod_can dual_can_motor_manager_vcan_test \
 
 该工具会检查：
 
-- 电机索引 0 从 `vcan0` 以命令 ID `0x11` 发出；
-- 电机索引 9 从 `vcan1` 以命令 ID `0x11` 发出；
+- 电机索引 0 从 `vcan0` 以命令 ID `0x01` 发出；
+- 电机索引 9 从 `vcan1` 以命令 ID `0x01` 发出；
 - `vcan0` 上的反馈 ID `0x16` 映射回索引 0；
 - `vcan1` 上的反馈 ID `0x16` 映射回索引 9；
 - 使能、失能和设置零点帧的命令字与总线路由正确；

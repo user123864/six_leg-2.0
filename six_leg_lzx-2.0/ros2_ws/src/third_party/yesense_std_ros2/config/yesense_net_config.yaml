@@ -1,0 +1,39 @@
+yesense_pub:
+    ros__parameters:
+        serial_port: "/dev/wheeltec_IMU"
+        baud_rate: 460800
+        frame_id: "gyro_link"
+        driver_type: "ros_serial"
+        imu_topic_ros: "imu/data_raw"
+        imu_topic: "yesense/imu_data"
+
+        # ===== 网口(UDP)参数 =====
+        device_ip: 192.168.1.200                #设备(源)ip，非空时只接收该IP的报文
+        device_port: 2368                       #本机接收端口(目的端口号)
+        device_ip_difop: 192.168.1.102           #设备命令接收ip
+        difop_port: 2369                        #设备命令端口(源端口号)
+        add_multicast: false                    #是否启动组播
+        group_ip: 224.1.1.2                      #组播ip
+
+        # ===== 实时性参数 =====
+        # 将驱动的所有线程（ROS spin 主线程 / 看门狗线程）绑定到同一个 CPU 核心，
+        # 避免被系统在多核间调度造成抖动。
+        # cpu_affinity = -1 表示不绑核（默认行为，与旧版本兼容）。
+        # 建议选择一个空闲核（例如多核系统的最后一核：在 4 核机上设为 3）。
+        cpu_affinity: -1
+        # SCHED_FIFO 实时优先级，1..99，0 表示不改调度策略。
+        # 设置 > 0 时需要 root 权限或 CAP_SYS_NICE / rtprio limit。
+        rt_priority: 0
+
+        # ===== UTC 时间解析参数 =====
+        # IMU 时间来源: false = GNSS (year 为 2000 年偏移量), true = PPS 对时 (year 为 epoch 1970 完整年份)
+        pps_time: false
+
+        # 是否将 UTC 时间写入所有带 header 的话题的 header.stamp
+        # false: 仅 nav_min / nav_all 使用 UTC 时间戳（默认行为）
+        # true:  nav_min / nav_all / imu_data_ros / pose_geo / marker 全部使用 UTC 时间戳
+        utc_to_all_headers: false
+
+        # UTC 转换为 header 时间戳时的时区偏移（单位：小时）
+        # 0 = UTC, 8 = UTC+8（北京时间）, 负值 = UTC 以西
+        utc_timezone_offset: 8
